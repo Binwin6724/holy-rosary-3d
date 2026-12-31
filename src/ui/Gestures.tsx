@@ -41,6 +41,8 @@ export function Gestures({ praying }: { praying: boolean }) {
       }
     }
     const up = (e: PointerEvent) => {
+      // A quick flick on a busy phone may report only where it ended.
+      if (e.type === 'pointerup') move(e)
       const was = points.delete(e.pointerId)
       if (!was || axis !== 'none' || e.type === 'pointercancel' || !praying || e.timeStamp - start.t > 600) return
       const node = pick(e.clientX, e.clientY)

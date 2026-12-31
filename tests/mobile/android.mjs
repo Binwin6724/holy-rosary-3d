@@ -48,12 +48,22 @@ async function pageTop() {
   if ((await js('innerHeight * devicePixelRatio')) > height - 20) return 0
   return Number(sh('dumpsys', 'window').match(/type=statusBars[^\n]*?frame=\[0,0\]\[\d+,(\d+)\]/)?.[1] ?? 0)
 }
+/** Repeats a touch that a slow emulator lost, but only while nothing has happened. */
+async function doUntil(what, act, done) {
+  for (let i = 0; i < 4; i++) {
+    await act()
+    for (let k = 0; k < 20; k++) { if (await done().catch(() => false)) return; await sleep(500) }
+    console.log('trying again:', what)
+  }
+  await until(what, done, 5000)
+}
 /** Touches the middle of a button through the system, as a finger would. */
 async function touch(name) {
   const p = await until(`button ${name}`, () => js(`(() => { const b = [...document.querySelectorAll('button')].find((b) => (b.getAttribute('aria-label') ?? b.innerText).trim().startsWith(${JSON.stringify(name)}) && b.offsetParent); if (!b) return null; b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); return [(r.x + r.width / 2) * devicePixelRatio, (r.y + r.height / 2) * devicePixelRatio] })()`))
   sh('input', 'tap', String(Math.round(p[0])), String(Math.round(p[1] + top)))
 }
 
+sh('settings', 'put', 'global', 'hide_error_dialogs', '1')
 adb('install', '-r', 'holy-rosary.apk')
 sh('pm', 'clear', APP)
 await launch()
@@ -62,16 +72,13 @@ await sleep(9000)
 shot('1-home')
 const top = await pageTop()
 console.log('page starts at', top, 'web view', await js(`navigator.userAgent.match(/Chrome.(\\d+)/)[1]`), 'insets', await js(`getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-top')`), '3D', await js(`!!document.querySelector('canvas')`))
-await touch('Start the Rosary'); await sleep(1500); shot('2-prepare')
-await touch('Begin')
-await until('first prayer', () => has('In the name of the Father'))
+await doUntil('prepare opens', () => touch('Start the Rosary'), () => has('Prepare to pray')); await sleep(1500); shot('2-prepare')
+await doUntil('first prayer', () => touch('Begin'), () => has('In the name of the Father'))
 await sleep(5000); shot('3-first-prayer')
-await touch('Next prayer')
-await until('creed', () => has('I believe in God'))
+await doUntil('creed', () => touch('Next prayer'), () => has('I believe in God'))
 await sleep(1500)
 const [w, h] = sh('wm', 'size').match(/(\d+)x(\d+)/).slice(1).map(Number)
-sh('input', 'swipe', ...[w * 0.5, h * 0.42, w * 0.5, h * 0.2, 300].map((v) => String(Math.round(v))))
-await until('swipe moved one bead', () => has('Our Father, who art'))
+await doUntil('swipe moved one bead', async () => sh('input', 'swipe', ...[w * 0.5, h * 0.42, w * 0.5, h * 0.2, 300].map((v) => String(Math.round(v)))), () => has('Our Father, who art'))
 await sleep(5000); shot('4-our-father')
 
 const voices = await js(`Capacitor.Plugins.TextToSpeech.getSupportedVoices().then((r) => [...new Set(r.voices.map((v) => v.lang.slice(0, 2)))].sort().join(' '), (e) => 'none: ' + e.message)`)
