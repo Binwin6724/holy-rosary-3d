@@ -1,0 +1,484 @@
+{
+ "refs": {
+  "mysteries": {
+   "joyful": [
+    "LUK 1:38",
+    "LUK 1:42",
+    "LUK 2:7",
+    "LUK 2:30-32",
+    "LUK 2:46"
+   ],
+   "luminous": [
+    "MAT 3:17",
+    "JHN 2:5",
+    "MRK 1:15",
+    "MAT 17:2",
+    "LUK 22:19"
+   ],
+   "sorrowful": [
+    "LUK 22:42",
+    "JHN 19:1",
+    "MAT 27:29",
+    "JHN 19:17",
+    "LUK 23:46"
+   ],
+   "glorious": [
+    "MAT 28:6",
+    "ACT 1:9",
+    "ACT 2:4",
+    "LUK 1:48-49",
+    "REV 12:1"
+   ]
+  },
+  "daily": [
+   "MAT 11:28",
+   "JHN 14:27",
+   "JHN 8:12",
+   "MAT 5:8",
+   "LUK 1:46-47",
+   "JHN 15:5",
+   "MAT 7:7",
+   "JHN 3:16",
+   "LUK 11:28",
+   "MAT 18:20",
+   "JHN 15:12",
+   "REV 21:4",
+   "ACT 1:14",
+   "MAT 5:9"
+  ]
+ },
+ "text": {
+  "en": {
+   "mysteries": {
+    "joyful": [
+     "And Mary said: Behold the handmaid of the Lord: be it done to me according to thy word. And the angel departed from her.",
+     "And she cried out with a loud voice and said: Blessed art thou among women and blessed is the fruit of thy womb.",
+     "And she brought forth her first born son and wrapped him up in swaddling clothes and laid him in a manger: because there was no room for them in the inn.",
+     "Because my eyes have seen thy salvation, Which thou hast prepared before the face of all peoples: A light to the revelation of the Gentiles and the glory of thy people Israel.",
+     "And it came to pass, that, after three days, they found him in the temple, sitting in the midst of the doctors, hearing them and asking them questions."
+    ],
+    "luminous": [
+     "And behold a voice from heaven saying: This is my beloved Son, in whom I am well pleased.",
+     "His mother saith to the waiters: Whatsoever he shall say to you, do ye.",
+     "And saying: The time is accomplished and the kingdom of God is at hand. Repent and believe the gospel.",
+     "And he was transfigured before them. And his face did shine as the sun: and his garments became white as snow.",
+     "And taking bread, he gave thanks and brake and gave to them, saying: This is my body, which is given for you. Do this for a commemoration of me."
+    ],
+    "sorrowful": [
+     "Saying: Father, if thou wilt, remove this chalice from me: but yet not my will, but thine be done.",
+     "Then therefore Pilate took Jesus and scourged him.",
+     "And platting a crown of thorns, they put it upon his head, and a reed in his right hand. And bowing the knee before him, they mocked him, saying: Hail, King of the Jews.",
+     "And bearing his own cross, he went forth to the place which is called Calvary, but in Hebrew Golgotha.",
+     "And Jesus crying with a loud voice, said: Father, into thy hands I commend my spirit. And saying this, he gave up the ghost."
+    ],
+    "glorious": [
+     "He is not here. For he is risen, as he said. Come, and see the place where the Lord was laid.",
+     "And when he had said these things, while they looked on, he was raised up: and a cloud received him out of their sight.",
+     "And they were all filled with the Holy Ghost: and they began to speak with divers tongues, according as the Holy Ghost gave them to speak.",
+     "Because he hath regarded the humility of his handmaid: for behold from henceforth all generations shall call me blessed. Because he that is mighty hath done great things to me: and holy is his name.",
+     "And a great sign appeared in heaven: A woman clothed with the sun, and the moon under her feet, and on her head a crown of twelve stars."
+    ]
+   },
+   "daily": [
+    "Come to me all you that labor and are burdened, and I will refresh you.",
+    "Peace I leave with you: my peace I give unto you: not as the world giveth, do I give unto you. Let not your heart be troubled: nor let it be afraid.",
+    "Again therefore, Jesus spoke to: them, saying: I am the light of the world. He that followeth me walketh not in darkness, but shall have the light of life.",
+    "Blessed are the clean of heart: they shall see God.",
+    "And Mary said: My soul doth magnify the Lord. And my spirit hath rejoiced in God my Saviour.",
+    "I am the vine: you the branches. He that abideth in me, and I in him, the same beareth much fruit: for without me you can do nothing.",
+    "Ask, and it shall be given you: seek, and you shall find: knock, and it shall be opened to you.",
+    "For God so loved the world, as to give his only begotten Son: that whosoever believeth in him may not perish, but may have life everlasting.",
+    "But he said: Yea rather, blessed are they who hear the word of God and keep it.",
+    "For where there are two or three gathered together in my name, there am I in the midst of them.",
+    "This is my commandment, that you love one another, as I have loved you.",
+    "And God shall wipe away all tears from their eyes: and death shall be no more. Nor mourning, nor crying, nor sorrow shall be any more, for the former things are passed away.",
+    "All these were persevering with one mind in prayer with the women, and Mary the mother of Jesus, and with his brethren.",
+    "Blessed are the peacemakers: for they shall be called the children of God."
+   ]
+  },
+  "ml": {
+   "mysteries": {
+    "joyful": [
+     "അതിന്നു മറിയ: ഇതാ, ഞാൻ കർത്താവിന്റെ ദാസി; നിന്റെ വാക്കുപോലെ എനിക്കു ഭവിക്കട്ടെ എന്നു പറഞ്ഞു; ദൂതൻ അവളെ വിട്ടുപോയി.",
+     "ഉച്ചത്തിൽ വിളിച്ചു പറഞ്ഞതു: സ്ത്രീകളിൽ നീ അനുഗ്രഹിക്കപ്പെട്ടവൾ; നിന്റെ ഗർഭ ഫലവും അനുഗ്രഹിക്കപ്പെട്ടതു.",
+     "അവൾ ആദ്യജാതനായ മകനെ പ്രസവിച്ചു, ശീലകൾ ചുറ്റി വഴിയമ്പലത്തിൽ അവർക്കു സ്ഥലം ഇല്ലായ്കയാൽ പശുത്തൊട്ടിയിൽ കിടത്തി.",
+     "ജാതികൾക്കു വെളിപ്പെടുവാനുള്ള പ്രകാശവും നിന്റെ ജനമായ യിസ്രായേലിന്റെ മഹത്വവുമായി നീ സകല ജാതികളുടെയും മുമ്പിൽ ഒരുക്കിയിരിക്കുന്ന നിന്റെ രക്ഷയെ എന്റെ കണ്ണു കണ്ടുവല്ലോ എന്നു പറഞ്ഞു.",
+     "മൂന്നു നാൾ കഴിഞ്ഞശേഷം അവൻ ദൈവാലയത്തിൽ ഉപദേഷ്ടാക്കന്മാരുടെ നടുവിൽ ഇരിക്കുന്നതും അവരുടെ ഉപദേശം കേൾക്കയും അവരോടു ചോദിക്കയും ചെയ്യുന്നതും കണ്ടു."
+    ],
+    "luminous": [
+     "ഇവൻ എന്റെ പ്രിയപുത്രൻ; ഇവനിൽ ഞാൻ പ്രസാദിച്ചിരിക്കുന്നു എന്നു സ്വർഗ്ഗത്തിൽ നിന്നു ഒരു ശബ്ദവും ഉണ്ടായി.",
+     "അവന്റെ അമ്മ ശുശ്രൂഷക്കാരോടു: അവൻ നിങ്ങളോടു എന്തെങ്കിലും കല്പിച്ചാൽ അതു ചെയ്‌വിൻ എന്നു പറഞ്ഞു.",
+     "കാലം തികഞ്ഞു ദൈവരാജ്യം സമീപിച്ചിരിക്കുന്നു; മാനസാന്തരപ്പെട്ടു സുവിശേഷത്തിൽ വിശ്വസിപ്പിൻ എന്നു പറഞ്ഞു.",
+     "അവരുടെ മുമ്പാകെ രൂപാന്തരപ്പെട്ടു, അവന്റെ മുഖം സൂർയ്യനെപ്പോലെ ശോഭിച്ചു അവന്റെ വസ്ത്രം വെളിച്ചംപോലെ വെള്ളയായി തീർന്നു.",
+     "പിന്നെ അപ്പം എടുത്തു വാഴ്ത്തി നുറുക്കി അവർക്കു കൊടുത്തു: ഇതു നിങ്ങൾക്കു വേണ്ടി നല്കുന്ന എന്റെ ശരീരം; എന്റെ ഓർമ്മെക്കായി ഇതു ചെയ്‌വിൻ എന്നു പറഞ്ഞു."
+    ],
+    "sorrowful": [
+     "പിതാവേ, നിനക്കു മനസ്സുണ്ടെങ്കിൽ ഈ പാനപാത്രം എങ്കൽ നിന്നു നീക്കേണമേ; എങ്കിലും എന്റെ ഇഷ്ടമല്ല നിന്റെ ഇഷ്ടം തന്നെ ആകട്ടെ എന്നു പ്രാർത്ഥിച്ചു.",
+     "അനന്തരം പീലാത്തൊസ് യേശുവിനെ കൊണ്ടുപോയി വാറുകൊണ്ടു അടിപ്പിച്ചു.",
+     "മുള്ളുകൊണ്ടു ഒരു കിരീടം മെടഞ്ഞു അവന്റെ തലയിൽ വെച്ചു, വലങ്കയ്യിൽ ഒരു കോലും കൊടുത്തു അവന്റെ മുമ്പിൽ മുട്ടുകുത്തി: യെഹൂദന്മാരുടെ രാജാവേ, ജയജയ എന്നു പരിഹസിച്ചു പറഞ്ഞു.",
+     "അവർ യേശുവിനെ കയ്യേറ്റു; അവൻ താൻ തന്നേ ക്രൂശിനെ ചുമന്നുകൊണ്ടു എബ്രായഭാഷയിൽ ഗൊല്ഗൊഥാ എന്നു പേരുള്ള തലയോടിടം എന്ന സ്ഥലത്തേക്കു പോയി.",
+     "യേശു അത്യുച്ചത്തിൽ പിതാവേ, ഞാൻ എന്റെ ആത്മാവിനെ തൃക്കയ്യിൽ ഏല്പിക്കുന്നു എന്നു നിലവിളിച്ചു പറഞ്ഞു; ഇതു പറഞ്ഞിട്ടു പ്രാണനെ വിട്ടു."
+    ],
+    "glorious": [
+     "അവൻ ഇവിടെ ഇല്ല; താൻ പറഞ്ഞതുപോലെ ഉയിർത്തെഴുന്നേറ്റു; അവൻ കിടന്ന സ്ഥലം വന്നുകാണ്മിൻ.",
+     "ഇതു പറഞ്ഞശേഷം അവർ കാൺകെ അവൻ ആരോഹണം ചെയ്തു; ഒരു മേഘം അവനെ മൂടീട്ടു അവൻ അവരുടെ കാഴ്ചെക്കു മറഞ്ഞു.",
+     "എല്ലാവരും പരിശുദ്ധാത്മാവു നിറഞ്ഞവരായി ആത്മാവു അവർക്കു ഉച്ചരിപ്പാൻ നല്കിയതുപോലെ അന്യഭാഷകളിൽ സംസാരിച്ചു തുടങ്ങി.",
+     "അവൻ തന്റെ ദാസിയുടെ താഴ്ച കടാക്ഷിച്ചിരിക്കുന്നുവല്ലോ; ഇന്നുമുതൽ എല്ലാ തലമുറകളും എന്നെ ഭാഗ്യവതി എന്നു വാഴ്ത്തും. ശക്തനായവൻ എനിക്കു വലിയവ ചെയ്തിരിക്കുന്നു; അവന്റെ നാമം പരിശുദ്ധം തന്നേ.",
+     "സ്വർഗ്ഗത്തിൽ വലിയൊരു അടയാളം കാണായി: സൂർയ്യനെ അണിഞ്ഞോരു സ്ത്രീ; അവളുടെ കാൽക്കീഴ് ചന്ദ്രനും അവളുടെ തലയിൽ പന്ത്രണ്ടു നക്ഷത്രംകൊണ്ടുള്ള കിരീടവും ഉണ്ടായിരുന്നു."
+    ]
+   },
+   "daily": [
+    "അദ്ധ്വാനിക്കുന്നവരും ഭാരം ചുമക്കുന്നവരും ആയുള്ളോരേ, എല്ലാവരും എന്റെ അടുക്കൽ വരുവിൻ; ഞാൻ നിങ്ങളെ ആശ്വസിപ്പിക്കും.",
+    "സമാധാനം ഞാൻ നിങ്ങൾക്കു തന്നേച്ചുപോകുന്നു; എന്റെ സമാധാനം ഞാൻ നിങ്ങൾക്കു തരുന്നു; ലോകം തരുന്നതുപോലെ അല്ല ഞാൻ നിങ്ങൾക്കു തരുന്നതു. നിങ്ങളുടെ ഹൃദയം കലങ്ങരുതു, ഭ്രമിക്കയും അരുതു.",
+    "യേശു പിന്നെയും അവരോടു സംസാരിച്ചു: ഞാൻ ലോകത്തിന്റെ വെളിച്ചം ആകുന്നു; എന്നെ അനുഗമിക്കുന്നവൻ ഇരുളിൽ നടക്കാതെ ജീവന്റെ വെളിച്ചമുള്ളവൻ ആകും എന്നു പറഞ്ഞു.",
+    "ഹൃദയശുദ്ധിയുള്ളവർ ഭാഗ്യവാന്മാർ; അവർ ദൈവത്തെ കാണും.",
+    "അപ്പോൾ മറിയ പറഞ്ഞതു: എന്റെ ഉള്ളം കർത്താവിനെ മഹിമപ്പെടുത്തുന്നു; എന്റെ ആത്മാവു എന്റെ രക്ഷിതാവായ ദൈവത്തിൽ ഉല്ലസിക്കുന്നു.",
+    "ഞാൻ മുന്തിരിവള്ളിയും നിങ്ങൾ കൊമ്പുകളും ആകുന്നു; ഒരുത്തൻ എന്നിലും ഞാൻ അവനിലും വസിക്കുന്നു എങ്കിൽ അവൻ വളരെ ഫലം കായ്ക്കും; എന്നെ പിരിഞ്ഞു നിങ്ങൾക്കു ഒന്നും ചെയ്‌വാൻ കഴികയില്ല.",
+    "യാചിപ്പിൻ എന്നാൽ നിങ്ങൾക്കു കിട്ടും; അന്വേഷിപ്പിൻ എന്നാൽ നിങ്ങൾ കണ്ടെത്തും; മുട്ടുവിൻ എന്നാൽ നിങ്ങൾക്കു തുറക്കും.",
+    "തന്റെ ഏകജാതനായ പുത്രനിൽ വിശ്വസിക്കുന്ന ഏവനും നശിച്ചുപോകാതെ നിത്യജീവൻ പ്രാപിക്കേണ്ടതിന്നു ദൈവം അവനെ നല്കുവാൻ തക്കവണ്ണം ലോകത്തെ സ്നേഹിച്ചു.",
+    "അതിന്നു അവൻ: അല്ല, ദൈവത്തിന്റെ വചനം കേട്ടു പ്രമാണിക്കുന്നവർ അത്രേ ഭാഗ്യവാന്മാർ എന്നു പറഞ്ഞു.",
+    "രണ്ടോ മൂന്നോ പേർ എന്റെ നാമത്തിൽ കൂടിവരുന്നേടത്തൊക്കയും ഞാൻ അവരുടെ നടുവിൽ ഉണ്ടു എന്നും ഞാൻ നിങ്ങളോടു പറയുന്നു.",
+    "ഞാൻ നിങ്ങളെ സ്നേഹിച്ചിരിക്കുന്നതുപോലെ നിങ്ങളും തമ്മിൽ തമ്മിൽ സ്നേഹിക്കേണം എന്നാകുന്നു എന്റെ കല്പന.",
+    "അവൻ അവരുടെ കണ്ണിൽ നിന്നു കണ്ണുനീർ എല്ലാം തുടെച്ചുകളയും.",
+    "സ്ത്രീകളോടും യേശുവിന്റെ അമ്മയായ മറിയയോടും അവന്റെ സഹോദരന്മാരോടും കൂടെ ഒരുമനപ്പെട്ടു പ്രാർത്ഥന കഴിച്ചു പോന്നു.",
+    "സമാധാനം ഉണ്ടാക്കുന്നവർ ഭാഗ്യവാന്മാർ; അവർ ദൈവത്തിന്റെ പുത്രന്മാർ എന്നു വിളിക്കപ്പെടും."
+   ]
+  },
+  "ta": {
+   "mysteries": {
+    "joyful": [
+     "அதற்கு மரியாள்: இதோ, நான் ஆண்டவருக்கு அடிமை, உம்முடைய வார்த்தையின்படி எனக்கு நடக்கட்டும் என்றாள். அப்பொழுது தேவதூதன் அவளைவிட்டுப் போய்விட்டான்.",
+     "அதிக சத்தமாக: பெண்களுக்குள்ளே நீ ஆசீர்வதிக்கப்பட்டவள், உன் கர்ப்பத்தின் கனியும் ஆசீர்வதிக்கப்பட்டது.",
+     "அவள் தன் தலைப்பிள்ளையான ஆண் குழந்தையைப் பெற்றெடுத்து, சத்திரத்திலே அவர்களுக்கு இடம் இல்லாததினால், குழந்தையைத் துணிகளில் சுற்றி, கால்நடைத் தீவனப்பெட்டியில் படுக்கவைத்தாள்.",
+     "யூதரல்லாதவர்களுக்குப் பிரகாசிக்கிற ஒளியாகவும், உம்முடைய மக்களாகிய இஸ்ரவேலுக்கு மகிமையாகவும், தேவரீர் எல்லா மக்களுக்கும் முன்பாக நீர் ஆயத்தம்பண்ணி, அனுப்பின இரட்சகரை என் கண்களால் பார்த்தேன் என்றான்.",
+     "மூன்று நாட்களுக்குப்பின்பு, அவர் தேவாலயத்தில் போதகர்கள் நடுவில் உட்கார்ந்திருப்பதையும், அவர்கள் பேசுகிறதைக் கவனிப்பதையும், அவர்களிடம் கேள்விகளைக் கேட்பதையும் பார்த்தார்கள்."
+    ],
+    "luminous": [
+     "அன்றியும், வானத்திலிருந்து ஒரு சத்தம் உண்டாகி: இவர் என்னுடைய நேசகுமாரன், இவரில் பிரியமாக இருக்கிறேன் என்று உரைத்தது.",
+     "அவருடைய தாய் வேலைக்காரர்களைப் பார்த்து: அவர் உங்களுக்கு என்ன சொல்லுகிறாரோ, அதின்படி செய்யுங்கள் என்றாள்.",
+     "காலம் நிறைவேறியது, தேவனுடைய ராஜ்யம் அருகில் இருக்கிறது; மனந்திரும்பி, நற்செய்தியை விசுவாசியுங்கள் என்றார்.",
+     "அவர்களுக்கு முன்பாக மறுரூபமடைந்தார்; அவருடைய முகம் சூரியனைப்போலப் பிரகாசித்தது, அவருடைய உடை ஒளியைப்போல வெண்மையானது.",
+     "பின்பு அவர் அப்பத்தை எடுத்து, ஸ்தோத்திரம்செய்து, அதைப் பிட்டு, அவர்களுக்குக் கொடுத்து: இது உங்களுக்காகக் கொடுக்கப்படுகிற என்னுடைய சரீரமாக இருக்கிறது; என்னை நினைவுகூரும்படி இதைச்செய்யுங்கள் என்றார்."
+    ],
+    "sorrowful": [
+     "பிதாவே, உமக்கு விருப்பமானால் இந்தப் பாத்திரம் என்னைவிட்டு நீங்கும்படி செய்யும்; ஆனாலும் என்னுடைய விருப்பத்தின்படியல்ல, உம்முடைய விருப்பத்தின்படியே ஆகக்கடவது என்று ஜெபம்செய்தார்.",
+     "அப்பொழுது பிலாத்து இயேசுவைப்பிடித்து சாட்டையினால் அடிக்கச்செய்தான்.",
+     "முள்ளுகளால் ஒரு கிரீடத்தைச் செய்து, அவர் தலையின்மேல் வைத்து, அவருடைய வலது கையில் ஒரு கோலைக் கொடுத்து, அவர் முன்பாக முழங்காற்படியிட்டு: யூதர்களுடைய ராஜாவே, வாழ்க என்று அவரைக் கேலிசெய்தபின்பு.",
+     "அவர் தம்முடைய சிலுவையைச் சுமந்துகொண்டு, எபிரெய மொழியிலே கொல்கொதா என்று சொல்லப்படும் கபாலஸ்தலம் என்கிற இடத்திற்குப் புறப்பட்டுப்போனார்.",
+     "இயேசு: பிதாவே, உம்முடைய கைகளில் என் ஆவியை ஒப்புவிக்கிறேன் என்று மிகுந்த சத்தமிட்டுக் கூப்பிட்டுச் சொன்னார்; இப்படிச் சொல்லி, ஜீவனை விட்டார்."
+    ],
+    "glorious": [
+     "அவர் இங்கே இல்லை; தாம் சொன்னபடியே உயிர்த்தெழுந்தார்; கர்த்தரை வைத்த இடத்தை வந்துபாருங்கள்.",
+     "இவைகளை அவர் சொன்னபின்பு, அவர்கள் பார்த்துக்கொண்டிருக்கும்போது, வானத்திற்குமேல் எடுத்துக்கொள்ளப்பட்டார்; அவர்களுடைய கண்களுக்கு மறைவாக ஒரு மேகம் அவரை எடுத்துக்கொண்டது.",
+     "அவர்களெல்லோரும் பரிசுத்த ஆவியானவராலே நிரப்பப்பட்டு, ஆவியானவர் தங்களுக்குத் தந்தருளின வரத்தின்படியே வெவ்வேறு மொழிகளிலே பேசத்தொடங்கினார்கள்.",
+     "தேவன் அடிமையாகிய என்னுடைய தாழ்மையை நோக்கிப்பார்த்தார்; இதோ, இனி எல்லா வம்சங்களும் என்னை பாக்கியம் பெற்றவள் என்பார்கள். வல்லமையுடைய தேவன் மகிமையான காரியங்களை எனக்குச் செய்தார்; அவருடைய நாமம் பரிசுத்தமானது.",
+     "அன்றியும் ஒரு பெரிய அடையாளம் வானத்திலே காணப்பட்டது; ஒரு பெண் சூரியனை அணிந்திருந்தாள், அவள் பாதங்களின் கீழே சந்திரனும், அவள் தலையின்மேல் பன்னிரண்டு நட்சத்திரங்களுள்ள கிரீடமும் இருந்தன."
+    ]
+   },
+   "daily": [
+    "வருத்தப்பட்டுப் பாரஞ்சுமக்கிறவர்களே! நீங்கள் எல்லோரும் என்னிடத்தில் வாருங்கள்; நான் உங்களுக்கு இளைப்பாறுதல் தருவேன்.",
+    "சமாதானத்தை உங்களுக்கு வைத்துப் போகிறேன், என்னுடைய சாமாதானத்தையே உங்களுக்குக் கொடுக்கிறேன்; உலகம் கொடுக்கிறபடி நான் உங்களுக்குக் கொடுக்கிறதில்லை. உங்களுடைய இருதயம் கலங்காமலும், பயப்படாமலும் இருப்பதாக.",
+    "மறுபடியும் இயேசு மக்களைப் பார்த்து: நான் உலகத்திற்கு ஒளியாக இருக்கிறேன், என்னைப் பின்பற்றுகிறவன் இருளிலே நடக்காமல் ஜீவ ஒளியை அடைந்திருப்பான் என்றார்.",
+    "இருதயத்தில் சுத்தமுள்ளவர்கள் பாக்கியவான்கள்; அவர்கள் தேவனைத் தரிசிப்பார்கள்.",
+    "அப்பொழுது மரியாள்: என் ஆத்துமா கர்த்தரை மகிமைப்படுத்துகிறது. என் ஆவி என் இரட்சகராகிய தேவனிடம் மகிழ்ச்சியாக இருக்கிறது.",
+    "நானே திராட்சைச்செடி, நீங்கள் கொடிகள். ஒருவன் என்னிலும் நான் அவனிலும் நிலைத்திருந்தால், அவன் மிகுந்த கனிகளைக் கொடுப்பான்; என்னை அல்லாமல் உங்களால் ஒன்றும் செய்யமுடியாது.",
+    "கேளுங்கள், அப்பொழுது உங்களுக்குக் கொடுக்கப்படும்; தேடுங்கள், அப்பொழுது கண்டடைவீர்கள்; தட்டுங்கள், அப்பொழுது உங்களுக்குத் திறக்கப்படும்.",
+    "தேவன், தம்முடைய ஒரேபேறான குமாரனை விசுவாசிக்கிறவன் எவனோ அவன் கெட்டுப்போகாமல் நித்தியஜீவனை பெறும்படிக்கு, அவரைக் கொடுத்து, இவ்வளவாய் உலகத்தில் அன்பு செலுத்தினார்.",
+    "அதற்கு அவர்: அதைவிட, தேவனுடைய வார்த்தையைக் கேட்டு, அதைக் கடைபிடிப்பவர்களே அதிக பாக்கியவான்கள் என்றார்.",
+    "ஏனென்றால், இரண்டுபேராவது மூன்றுபேராவது என் நாமத்தினாலே எங்கே கூடியிருக்கிறார்களோ, அங்கே அவர்கள் நடுவிலே இருக்கிறேன் என்றார்.",
+    "நான் உங்களில் அன்பாக இருக்கிறதுபோல நீங்களும் ஒருவரிலொருவர் அன்பாக இருக்கவேண்டும் என்பதே என்னுடைய கட்டளையாக இருக்கிறது.",
+    "அவர்களுடைய கண்ணீர் யாவையும் தேவன் துடைப்பார்; இனி மரணமுமில்லை, துக்கமுமில்லை, அலறுதலுமில்லை, வருத்தமுமில்லை; முந்தினவைகள் ஒழிந்துபோயின என்று சொன்னது.",
+    "அங்கே இவர்களெல்லோரும், பெண்களோடும் இயேசுவின் தாயாகிய மரியாளோடும், அவருடைய சகோதரர்களோடுகூட ஒருமனப்பட்டு, ஜெபத்திலும் வேண்டுதலிலும் தரித்திருந்தார்கள்.",
+    "சமாதானம் செய்கிறவர்கள் பாக்கியவான்கள்; அவர்கள் தேவனுடைய பிள்ளைகள் எனப்படுவார்கள்."
+   ]
+  },
+  "hi": {
+   "mysteries": {
+    "joyful": [
+     "मरियम ने कहा, “देख, मैं प्रभु की दासी हूँ, तेरे वचन के अनुसार मेरे साथ ऐसा हो।” तब स्वर्गदूत उसके पास से चला गया।",
+     "और उसने बड़े शब्द से पुकारकर कहा, तू स्त्रियों में धन्य है, और तेरे पेट का फल धन्य है!",
+     "और वह अपना पहलौठा पुत्र जनी और उसे कपड़े में लपेटकर चरनी में रखा; क्योंकि उनके लिये सराय में जगह न थी।",
+     "क्योंकि मेरी आँखों ने तेरे उद्धार को देख लिया है। जिसे तूने सब देशों के लोगों के सामने तैयार किया है। कि वह अन्यजातियों को सत्य प्रकट करने के लिए एक ज्योति होगा, और तेरे निज लोग इस्राएल की महिमा हो।",
+     "और तीन दिन के बाद उन्होंने उसे मन्दिर में उपदेशकों के बीच में बैठे, उनकी सुनते और उनसे प्रश्न करते हुए पाया।"
+    ],
+    "luminous": [
+     "और यह आकाशवाणी हुई, “यह मेरा प्रिय पुत्र है, जिससे मैं अत्यन्त प्रसन्न हूँ।”",
+     "उसकी माता ने सेवकों से कहा, “जो कुछ वह तुम से कहे, वही करना।”",
+     "और कहा, “समय पूरा हुआ है, और परमेश्वर का राज्य निकट आ गया है; मन फिराओ और सुसमाचार पर विश्वास करो।”",
+     "और वहाँ उनके सामने उसका रूपान्तरण हुआ और उसका मुँह सूर्य के समान चमका और उसका वस्त्र ज्योति के समान उजला हो गया।",
+     "फिर उसने रोटी ली, और धन्यवाद करके तोड़ी, और उनको यह कहते हुए दी, “यह मेरी देह है, जो तुम्हारे लिये दी जाती है: मेरे स्मरण के लिये यही किया करो।”"
+    ],
+    "sorrowful": [
+     "“हे पिता यदि तू चाहे तो इस कटोरे को मेरे पास से हटा ले, फिर भी मेरी नहीं परन्तु तेरी ही इच्छा पूरी हो।”",
+     "इस पर पिलातुस ने यीशु को लेकर कोड़े लगवाए।",
+     "और काँटों का मुकुट गूँथकर उसके सिर पर रखा; और उसके दाहिने हाथ में सरकण्डा दिया और उसके आगे घुटने टेककर उसे उपहास में उड़ाने लगे, “हे यहूदियों के राजा नमस्कार!”",
+     "तब वे यीशु को ले गए। और वह अपना क्रूस उठाए हुए उस स्थान तक बाहर गया, जो ‘खोपड़ी का स्थान’ कहलाता है और इब्रानी में ‘गुलगुता’।",
+     "और यीशु ने बड़े शब्द से पुकारकर कहा, “हे पिता, मैं अपनी आत्मा तेरे हाथों में सौंपता हूँ।” और यह कहकर प्राण छोड़ दिए।"
+    ],
+    "glorious": [
+     "वह यहाँ नहीं है, परन्तु अपने वचन के अनुसार जी उठा है; आओ, यह स्थान देखो, जहाँ प्रभु रखा गया था।",
+     "यह कहकर वह उनके देखते-देखते ऊपर उठा लिया गया, और बादल ने उसे उनकी आँखों से छिपा लिया।",
+     "और वे सब पवित्र आत्मा से भर गए, और जिस प्रकार आत्मा ने उन्हें बोलने की सामर्थ्य दी, वे अन्य-अन्य भाषा बोलने लगे।",
+     "क्योंकि उसने अपनी दासी की दीनता पर दृष्टि की है; इसलिए देखो, अब से सब युग-युग के लोग मुझे धन्य कहेंगे। क्योंकि उस शक्तिमान ने मेरे लिये बड़े- बड़े काम किए हैं, और उसका नाम पवित्र है।",
+     "फिर स्वर्ग पर एक बड़ा चिन्ह दिखाई दिया, अर्थात् एक स्त्री जो सूर्य ओढ़े हुए थी, और चाँद उसके पाँवों तले था, और उसके सिर पर बारह तारों का मुकुट था।"
+    ]
+   },
+   "daily": [
+    "हे सब परिश्रम करनेवालों और बोझ से दबे लोगों, मेरे पास आओ; मैं तुम्हें विश्राम दूँगा।",
+    "मैं तुम्हें शान्ति दिए जाता हूँ, अपनी शान्ति तुम्हें देता हूँ; जैसे संसार देता है, मैं तुम्हें नहीं देता: तुम्हारा मन न घबराए और न डरे।",
+    "तब यीशु ने फिर लोगों से कहा, “जगत की ज्योति मैं हूँ; जो मेरे पीछे हो लेगा, वह अंधकार में न चलेगा, परन्तु जीवन की ज्योति पाएगा।”",
+    "धन्य हैं वे, जिनके मन शुद्ध हैं, क्योंकि वे परमेश्वर को देखेंगे।",
+    "तब मरियम ने कहा, मेरा प्राण प्रभु की बड़ाई करता है। और मेरी आत्मा मेरे उद्धार करनेवाले परमेश्वर से आनन्दित हुई।",
+    "मैं दाखलता हूँ: तुम डालियाँ हो; जो मुझ में बना रहता है, और मैं उसमें, वह बहुत फल फलता है, क्योंकि मुझसे अलग होकर तुम कुछ भी नहीं कर सकते।",
+    "माँगो, तो तुम्हें दिया जाएगा; ढूँढ़ो, तो तुम पाओगे; खटखटाओ, तो तुम्हारे लिये खोला जाएगा।",
+    "क्योंकि परमेश्वर ने जगत से ऐसा प्रेम रखा कि उसने अपना एकलौता पुत्र दे दिया, ताकि जो कोई उस पर विश्वास करे, वह नाश न हो, परन्तु अनन्त जीवन पाए।",
+    "उसने कहा, “हाँ; परन्तु धन्य वे हैं, जो परमेश्वर का वचन सुनते और मानते हैं।”",
+    "क्योंकि जहाँ दो या तीन मेरे नाम पर इकट्ठे होते हैं वहाँ मैं उनके बीच में होता हूँ।",
+    "मेरी आज्ञा यह है, कि जैसा मैंने तुम से प्रेम रखा, वैसा ही तुम भी एक दूसरे से प्रेम रखो।",
+    "और वह उनकी आँखों से सब आँसू पोंछ डालेगा; और इसके बाद मृत्यु न रहेगी, और न शोक, न विलाप, न पीड़ा रहेगी; पहली बातें जाती रहीं।",
+    "ये सब कई स्त्रियों और यीशु की माता मरियम और उसके भाइयों के साथ एक चित्त होकर प्रार्थना में लगे रहे।",
+    "धन्य हैं वे, जो मेल करवानेवाले हैं, क्योंकि वे परमेश्वर के पुत्र कहलाएँगे।"
+   ]
+  },
+  "la": {
+   "mysteries": {
+    "joyful": [
+     "Dixit autem Maria: Ecce ancilla Domini: fiat mihi secundum verbum tuum. Et discessit ab illa angelus.",
+     "Et exclamavit voce magna, et dixit: Benedicta tu inter mulieres, et benedictus fructus ventris tui.",
+     "Et peperit filium suum primogenitum, et pannis eum involvit, et reclinavit eum in præsepio: quia non erat eis locus in diversorio.",
+     "Quia viderunt oculi mei salutare tuum, quod parasti ante faciem omnium populorum: lumen ad revelationem gentium, et gloriam plebis tuæ Israël.",
+     "Et factum est, post triduum invenerunt illum in templo sedentem in medio doctorum, audientem illos, et interrogantem eos."
+    ],
+    "luminous": [
+     "Et ecce vox de cælis dicens: Hic est Filius meus dilectus, in quo mihi complacui.",
+     "Dicit mater ejus ministris: Quodcumque dixerit vobis, facite.",
+     "Et dicens: Quoniam impletum est tempus, et appropinquavit regnum Dei: pœnitemini, et credite Evangelio.",
+     "Et transfiguratus est ante eos. Et resplenduit facies ejus sicut sol: vestimenta autem ejus facta sunt alba sicut nix.",
+     "Et accepto pane gratias egit, et fregit, et dedit eis, dicens: Hoc est corpus meum, quod pro vobis datur: hoc facite in meam commemorationem."
+    ],
+    "sorrowful": [
+     "Dicens: Pater, si vis, transfer calicem istum a me: verumtamen non mea voluntas, sed tua fiat.",
+     "Tunc ergo apprehendit Pilatus Jesum, et flagellavit.",
+     "Et plectentes coronam de spinis, posuerunt super caput ejus, et arundinem in dextera ejus. Et genu flexo ante eum, illudebant ei, dicentes: Ave rex Judæorum.",
+     "Et bajulans sibi crucem exivit in eum, qui dicitur Calvariæ locum, hebraice autem Golgotha.",
+     "Et clamans voce magna Jesus ait: Pater, in manus tuas commendo spiritum meum. Et hæc dicens, expiravit."
+    ],
+    "glorious": [
+     "Non est hic: surrexit enim, sicut dixit: venite, et videte locum ubi positus erat Dominus.",
+     "Et cum hæc dixisset, videntibus illis, elevatus est: et nubes suscepit eum ab oculis eorum.",
+     "Et repleti sunt omnes Spiritu Sancto, et cœperunt loqui variis linguis, prout Spiritus Sanctus dabat eloqui illis.",
+     "Quia respexit humilitatem ancillæ suæ: ecce enim ex hoc beatam me dicent omnes generationes, quia fecit mihi magna qui potens est: et sanctum nomen ejus.",
+     "Et signum magnum apparuit in cælo: mulier amicta sole, et luna sub pedibus ejus, et in capite ejus corona stellarum duodecim."
+    ]
+   },
+   "daily": [
+    "Venite ad me omnes qui laboratis, et onerati estis, et ego reficiam vos.",
+    "Pacem relinquo vobis, pacem meam do vobis: non quomodo mundus dat, ego do vobis. Non turbetur cor vestrum, neque formidet.",
+    "Iterum ergo locutus est eis Jesus, dicens: Ego sum lux mundi: qui sequitur me, non ambulat in tenebris, sed habebit lumen vitæ.",
+    "Beati mundo corde: quoniam ipsi Deum videbunt.",
+    "Et ait Maria: Magnificat anima mea Dominum: et exsultavit spiritus meus in Deo salutari meo.",
+    "Ego sum vitis, vos palmites: qui manet in me, et ego in eo, hic fert fructum multum, quia sine me nihil potestis facere.",
+    "Petite, et dabitur vobis: quærite, et invenietis: pulsate, et aperietur vobis.",
+    "Sic enim Deus dilexit mundum, ut Filium suum unigenitum daret: ut omnis qui credit in eum, non pereat, sed habeat vitam æternam.",
+    "At ille dixit: Quinimmo beati, qui audiunt verbum Dei et custodiunt illud.",
+    "Ubi enim sunt duo vel tres congregati in nomine meo, ibi sum in medio eorum.",
+    "Hoc est præceptum meum, ut diligatis invicem, sicut dilexi vos.",
+    "Et absterget Deus omnem lacrimam ab oculis eorum: et mors ultra non erit, neque luctus, neque clamor, neque dolor erit ultra, quia prima abierunt.",
+    "Hi omnes erant perseverantes unanimiter in oratione cum mulieribus, et Maria matre Jesu, et fratribus ejus.",
+    "Beati pacifici: quoniam filii Dei vocabuntur."
+   ]
+  },
+  "es": {
+   "mysteries": {
+    "joyful": [
+     "Entonces María dijo: He aquí la sierva del Señor; hágase a mí conforme a tu palabra. Y el ángel partió de ella.",
+     "Y exclamó a gran voz, y dijo: Bendita tú entre las mujeres, y bendito el fruto de tu vientre.",
+     "Y parió a su hijo primogénito, y le envolvio en pañales, y acostóle en un pesebre, porque no había lugar para ellos en el mesón.",
+     "Porque han visto mis ojos tu salvación, La cual has aparejado en presencia de todos los pueblos; Luz para ser revelada a los Gentiles, y la gloria de tu pueblo Israel.",
+     "Y aconteció, que tres días después le hallaron en el templo, sentado en medio de los doctores, oyéndoles y preguntándoles."
+    ],
+    "luminous": [
+     "Y he aquí una voz de los cielos que decía: Este es mi Hijo amado, en el cual tengo contentamiento.",
+     "Su madre dice a los que servían: Haced todo lo que os dijere.",
+     "Y diciendo: El tiempo es cumplido, y el reino de Dios está cerca: arrepentíos, y creed al evangelio.",
+     "Y se transfiguró delante de ellos; y resplandeció su rostro como el sol, y sus vestidos fueron blancos como la luz.",
+     "Y tomando el pan, habiendo dado gracias, partió, y les dio, diciendo: Esto es mi cuerpo, que por vosotros es dado: haced esto en memoria de mí."
+    ],
+    "sorrowful": [
+     "Diciendo: Padre, si quieres, pasa este vaso de mí; empero no se haga mi voluntad, sino la tuya.",
+     "ASÍ que, entonces tomó Pilato a Jesús, y le azotó.",
+     "Y pusieron sobre su cabeza una corona tejida de espinas, y una caña en su mano derecha; e hincando la rodilla delante de él, le burlaban, diciendo: ¡Salve, Rey de los Judíos!",
+     "Y llevando su cruz, salió al lugar que se dice de la Calavera, y en hebreo, Gólgotha.",
+     "Entonces Jesús, clamando a gran voz, dijo: Padre, en tus manos encomiendo mi espíritu. Y habiendo dicho esto, espiró."
+    ],
+    "glorious": [
+     "No está aquí; porque ha resucitado, como dijo. Venid, ved el lugar donde fue puesto el Señor.",
+     "Y habiendo dicho estas cosas, viéndolo ellos, fue alzado; y una nube le recibió y le quitó de sus ojos.",
+     "Y fueron todos llenos del Espíritu Santo, y comenzaron a hablar en otras lenguas, como el Espíritu les daba que hablasen.",
+     "Porque ha mirado a la bajeza de su criada; porque he aquí, desde ahora me dirán bienaventurada todas las generaciones. Porque me ha hecho grandes cosas el Poderoso; y santo es su nombre.",
+     "Y una grande señal apareció en el cielo: una mujer vestida del sol, y la luna debajo de sus pies, y sobre su cabeza una corona de doce estrellas."
+    ]
+   },
+   "daily": [
+    "Venid a mí todos los que estáis trabajados y cargados, que yo os haré descansar.",
+    "La paz os dejo, mi paz os doy: no como el mundo la da, yo os la doy. No se turbe vuestro corazón, ni tenga miedo.",
+    "Y hablóles Jesús otra vez, diciendo: Yo soy la luz del mundo: el que me sigue, no andará en tinieblas, mas tendrá la lumbre de la vida.",
+    "Bienaventurados los de limpio corazón: porque ellos verán a Dios.",
+    "Entonces María dijo: engrandece mi alma al Señor; Y mi espíritu se alegró en Dios mi Salvador.",
+    "Yo soy la vid, vosotros los pámpanos: el que está en mí, y yo en él, éste lleva mucho fruto; porque sin mí nada podéis hacer.",
+    "Pedid, y se os dará; buscad, y hallaréis; llamad, y se os abrirá.",
+    "Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.",
+    "Y él dijo: Antes bienaventurados los que oyen la palabra de Dios, y la guardan.",
+    "Porque donde están dos o tres congregados en mi nombre, allí estoy en medio de ellos.",
+    "Este es mi mandamiento: Que os améis los unos a los otros, como yo os he amado.",
+    "Y limpiará Dios toda lágrima de los ojos de ellos; y la muerte no será más; y no habrá más llanto, ni clamor, ni dolor: porque las primeras cosas son pasadas.",
+    "Todos éstos perseveraban unánimes en oración y ruego, con las mujeres, y con María la madre de Jesús, y con sus hermanos.",
+    "Bienaventurados los pacificadores: porque ellos serán llamados hijos de Dios."
+   ]
+  },
+  "fr": {
+   "mysteries": {
+    "joyful": [
+     "Marie dit : Je suis la servante du Seigneur ; qu’il me soit fait selon ta parole ! Et l’ange la quitta.",
+     "Elle s’écria d’une voix forte : Tu es bénie entre les femmes, et le fruit de ton sein est béni.",
+     "Et elle enfanta son fils premier-né. Elle l’emmaillota, et le coucha dans une crèche, parce qu’il n’y avait pas de place pour eux dans l’hôtellerie.",
+     "Car mes yeux ont vu ton salut, Salut que tu as préparé devant tous les peuples, Lumière pour éclairer les nations, Et gloire d’Israël, ton peuple.",
+     "Au bout de trois jours, ils le trouvèrent dans le temple, assis au milieu des docteurs, les écoutant et les interrogeant."
+    ],
+    "luminous": [
+     "Et voici, une voix fit entendre des cieux ces paroles : Celui-ci est mon Fils bien-aimé, en qui j’ai mis toute mon affection.",
+     "Sa mère dit aux serviteurs : Faites ce qu’il vous dira.",
+     "Il disait : Le temps est accompli, et le royaume de Dieu est proche. Repentez-vous, et croyez à la bonne nouvelle.",
+     "Il fut transfiguré devant eux ; son visage resplendit comme le soleil, et ses vêtements devinrent blancs comme la lumière.",
+     "Ensuite il prit du pain ; et, après avoir rendu grâces, il le rompit, et le leur donna, en disant : Ceci est mon corps, qui est donné pour vous ; faites ceci en mémoire de moi."
+    ],
+    "sorrowful": [
+     "Disant : Père, si tu voulais éloigner de moi cette coupe ! Toutefois, que ma volonté ne se fasse pas, mais la tienne.",
+     "Alors Pilate prit Jésus, et le fit battre de verges.",
+     "Ils tressèrent une couronne d’épines, qu’ils posèrent sur sa tête, et ils lui mirent un roseau dans la main droite ; puis, s’agenouillant devant lui, ils le raillaient, en disant : Salut, roi des Juifs !",
+     "Jésus, portant sa croix, arriva au lieu du crâne, qui se nomme en hébreu Golgotha.",
+     "Jésus s’écria d’une voix forte : Père, je remets mon esprit entre tes mains. Et, en disant ces paroles, il expira."
+    ],
+    "glorious": [
+     "Il n’est point ici ; il est ressuscité, comme il l’avait dit. Venez, voyez le lieu où il était couché.",
+     "Après avoir dit cela, il fut élevé pendant qu’ils le regardaient, et une nuée le déroba à leurs yeux.",
+     "Et ils furent tous remplis du Saint-Esprit, et se mirent à parler en d’autres langues, selon que l’Esprit leur donnait de s’exprimer.",
+     "Parce qu’il a jeté les yeux sur la bassesse de sa servante. Car voici, désormais toutes les générations me diront bienheureuse, Parce que le Tout-Puissant a fait pour moi de grandes choses. Son nom est saint.",
+     "Un grand signe parut dans le ciel : une femme enveloppée du soleil, la lune sous ses pieds, et une couronne de douze étoiles sur sa tête."
+    ]
+   },
+   "daily": [
+    "Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos.",
+    "Je vous laisse la paix, je vous donne ma paix. Je ne vous donne pas comme le monde donne. Que votre cœur ne se trouble point, et ne s’alarme point.",
+    "Jésus leur parla de nouveau, et dit : Je suis la lumière du monde ; celui qui me suit ne marchera pas dans les ténèbres, mais il aura la lumière de la vie.",
+    "Heureux ceux qui ont le cœur pur, car ils verront Dieu !",
+    "Et Marie dit : Mon âme exalte le Seigneur, Et mon esprit se réjouit en Dieu, mon Sauveur.",
+    "Je suis le cep, vous êtes les sarments. Celui qui demeure en moi et en qui je demeure porte beaucoup de fruit, car sans moi vous ne pouvez rien faire.",
+    "Demandez, et l’on vous donnera ; cherchez, et vous trouverez ; frappez, et l’on vous ouvrira.",
+    "Car Dieu a tant aimé le monde qu’il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu’il ait la vie éternelle.",
+    "Et il répondit : Heureux plutôt ceux qui écoutent la parole de Dieu, et qui la gardent !",
+    "Car là où deux ou trois sont assemblés en mon nom, je suis au milieu d’eux.",
+    "C’est ici mon commandement : Aimez-vous les uns les autres, comme je vous ai aimés.",
+    "Il essuiera toute larme de leurs yeux, et la mort ne sera plus, et il n’y aura plus ni deuil, ni cri, ni douleur, car les premières choses ont disparu.",
+    "Tous d’un commun accord persévéraient dans la prière , avec les femmes, et Marie, mère de Jésus, et avec les frères de Jésus.",
+    "Heureux ceux qui procurent la paix, car ils seront appelés fils de Dieu !"
+   ]
+  },
+  "it": {
+   "mysteries": {
+    "joyful": [
+     "E Maria disse: Ecco, io son l’ancella del Signore; siami fatto secondo la tua parola. E l’angelo si partì da lei.",
+     "E a gran voce esclamò: Benedetta sei tu fra le donne, e benedetto è il frutto del tuo seno!",
+     "Ed ella diè alla luce il suo figliuolo primogenito, e lo fasciò, e lo pose a giacere in una mangiatoia, perché non v’era posto per loro nell’albergo.",
+     "Poiché gli occhi miei han veduto la tua salvezza, che hai preparata dinanzi a tutti i popoli per esser luce da illuminar le genti, e gloria del tuo popolo Israele.",
+     "Ed avvenne che tre giorni dopo lo trovarono nel tempio, seduto in mezzo a’ dottori, che li ascoltava e faceva loro delle domande."
+    ],
+    "luminous": [
+     "Ed ecco una voce dai cieli che disse: Questo è il mio diletto Figliuolo nel quale mi son compiaciuto. Matteo Capitolo 4.",
+     "Sua madre disse ai servitori: Fate tutto quel che vi dirà.",
+     "Il tempo è compiuto e il regno di Dio è vicino; ravvedetevi e credete all’evangelo.",
+     "E fu trasfigurato dinanzi a loro; la sua faccia risplendé come il sole, e i suoi vestiti divennero candidi come la luce.",
+     "Poi, avendo preso del pane, rese grazie e lo ruppe e lo diede loro, dicendo: Questo è il mio corpo il quale è dato per voi: fate questo in memoria di me."
+    ],
+    "sorrowful": [
+     "Padre, se tu vuoi, allontana da me questo calice! Però, non la mia volontà, ma la tua sia fatta.",
+     "Allora dunque Pilato prese Gesù e lo fece flagellare.",
+     "E intrecciata una corona di spine, gliela misero sul capo, e una canna nella man destra; e inginocchiatisi dinanzi a lui, lo beffavano, dicendo: Salve, re de’ Giudei!",
+     "Presero dunque Gesù; ed egli, portando la sua croce, venne al luogo del Teschio, che in ebraico si chiama Golgota.",
+     "E Gesù, gridando con gran voce, disse: Padre, nelle tue mani rimetto lo spirito mio. E detto questo spirò."
+    ],
+    "glorious": [
+     "Egli non è qui, poiché è risuscitato come avea detto; venite a vedere il luogo dove giaceva.",
+     "E dette queste cose, mentr’essi guardavano, fu elevato; e una nuvola, accogliendolo, lo tolse d’innanzi agli occhi loro.",
+     "E tutti furon ripieni dello Spirito Santo, e cominciarono a parlare in altre lingue, secondo che lo Spirito dava loro d’esprimersi.",
+     "Poich’egli ha riguardato alla bassezza della sua ancella. Perché ecco, d’ora innanzi tutte le età mi chiameranno beata, poiché il Potente mi ha fatto grandi cose. Santo è il suo nome.",
+     "Poi apparve un gran segno nel cielo: una donna rivestita del sole con la luna sotto i piedi, e sul capo una corona di dodici stelle."
+    ]
+   },
+   "daily": [
+    "Venite a me, voi tutti che siete travagliati ed aggravati, e io vi darò riposo.",
+    "Io vi lascio pace; vi do la mia pace. Io non vi do come il mondo dà. Il vostro cuore non sia turbato e non si sgomenti.",
+    "Or Gesù parlò loro di nuovo, dicendo: Io son la luce del mondo; chi mi seguita non camminerà nelle tenebre, ma avrà la luce della vita.",
+    "Beati i puri di cuore, perché essi vedranno Iddio.",
+    "E Maria disse: L’anima mia magnifica il Signore, e lo spirito mio esulta in Dio mio Salvatore.",
+    "Io son la vite, voi siete i tralci. Colui che dimora in me e nel quale io dimoro, porta molto frutto; perché senza di me non potete far nulla.",
+    "Chiedete e vi sarà dato; cercate e troverete; picchiate e vi sarà aperto.",
+    "Poiché Iddio ha tanto amato il mondo, che ha dato il suo unigenito Figliuolo, affinché chiunque crede in lui non perisca, ma abbia vita eterna.",
+    "Beati piuttosto quelli che odono la parola di Dio e l’osservano!",
+    "Poiché dovunque due o tre son raunati nel nome mio, quivi son io in mezzo a loro.",
+    "Questo è il mio comandamento: che vi amiate gli uni gli altri, come io ho amato voi.",
+    "E asciugherà ogni lagrima dagli occhi loro e la morte non sarà più; né ci saran più cordoglio, né grido, né dolore, poiché le cose di prima sono passate.",
+    "Tutti costoro perseveravano di pari consentimento nella preghiera, con le donne, e con Maria, madre di Gesù, e coi fratelli di lui.",
+    "Beati quelli che s’adoperano alla pace, perché essi saran chiamati figliuoli di Dio."
+   ]
+  },
+  "pt": {
+   "mysteries": {
+    "joyful": [
+     "Então Maria disse: Eis aqui a serva do Senhor; cumpra-se em mim conforme a tua palavra. E o anjo ausentou-se dela.",
+     "Então exclamou em alta voz: Bendita és tu entre as mulheres, e bendito é o fruto do teu ventre!",
+     "E deu à luz seu filho primogênito, e o envolveu em panos, e o deitou numa manjedoura; porque não havia lugar para eles na hospedaria.",
+     "Pois os meus olhos viram a tua salvação, a qual preparaste diante de todos os povos; Luz para iluminar os gentios, e para a glória do teu povo Israel.",
+     "E aconteceu que, três dias depois, o acharam no templo, sentado no meio dos mestres, ouvindo-os, e perguntando-lhes."
+    ],
+    "luminous": [
+     "E eis uma voz dos céus, dizendo: Este é o meu Filho amado, em quem me agrado.",
+     "Sua mãe disse aos serventes: Fazei tudo quanto ele vos disser.",
+     "E dizendo: O tempo se cumpriu, e o Reino de Deus está perto; arrependei-vos, e crede no Evangelho.",
+     "Então transfigurou-se diante deles; seu rosto brilhou como o sol, e suas roupas se tornaram brancas como a luz.",
+     "E tomando o pão, e tendo agradecido a Deus, partiu-o, e o deu a eles, dizendo: Isto é o meu corpo, que é dado por vós; fazei isto em memória de mim."
+    ],
+    "sorrowful": [
+     "Dizendo: Pai, se tu quiseres, passa este copo de mim; porém não se faça minha vontade, mas a tua.",
+     "Então Pilatos tomou a Jesus, e o açoitou.",
+     "E, depois de tecerem uma coroa de espinhos, puseram-na sobre a sua cabeça, e uma cana em sua mão direita. Em seguida, puseram-se de joelhos diante dele, zombando-o, e diziam: Felicitações, Rei dos Judeus!",
+     "E levando ele sua cruz, saiu para o lugar chamado a Caveira, que em hebraico se chama Gólgota.",
+     "E Jesus, clamando em alta voz, disse: Pai, em tuas mãos eu entrego meu espírito. E tendo dito isto, parou de respirar."
+    ],
+    "glorious": [
+     "Ele não está aqui, pois já ressuscitou, como ele disse. Vinde ver o lugar onde ele jazia.",
+     "E tendo ele dito estas coisas, enquanto eles o viam, ele foi levantado acima, e uma nuvem o tirou dos olhos deles.",
+     "E eles foram todos cheios do Espírito Santo, e começaram a falar em outras línguas, conforme o Espírito lhes dava a discursarem.",
+     "Porque ele olhou para a humilde condição da sua serva; pois eis que desde agora todas as gerações me chamarão bendita. Pois o Poderoso me fez grandes coisas; e santo é o seu nome.",
+     "E um grande sinal foi visto no céu: uma mulher vestida do sol, e a lua debaixo dos pés dela, e sobre sua cabeça uma coroa de doze estrelas."
+    ]
+   },
+   "daily": [
+    "Vinde a mim todos vós que estais cansados e sobrecarregados, e eu vos farei descansar.",
+    "A paz vos deixo, minha paz vos dou; vou dá- la a vós, não como o mundo a dá. Não se perturbe vosso coração, nem se atemorize.",
+    "Falou-lhes pois Jesus outra vez, dizendo: Eu sou a luz do mundo; quem me seguir não andará em trevas, mas terá luz de vida.",
+    "Benditos são os limpos de coração, porque eles verão a Deus.",
+    "Então Maria disse: A minha alma engrandece ao Senhor, e o meu espírito se alegra em Deus meu Salvador.",
+    "Eu sou a videira, vós sois os ramos; quem está em mim, e eu nele, esse dá muito fruto; porque sem mim nada podeis fazer.",
+    "Pedi, e vos será dado; buscai, e achareis; batei, e vos será aberto.",
+    "Porque Deus amou ao mundo de tal maneira, que deu o seu Filho unigênito; para que todo aquele que nele crê não pereça, mas tenha a vida eterna.",
+    "Mas ele disse: Antes bem-aventurados os que ouvem a palavra de Deus, e a guardam.",
+    "Pois onde dois ou três estiverem reunidos em meu nome, ali eu estou no meio deles.",
+    "Este é meu mandamento: que vos ameis uns aos outros, assim como eu vos amei.",
+    "E Deus limpará toda lágrima dos olhos deles; e não haverá mais morte, nem pranto, nem clamor, nem mais haverá dor; porque as primeiras coisas já passaram.",
+    "Todos estes perseveravam concordando em orações, e petições, com as mulheres, com Maria a mãe de Jesus, e com os irmãos dele.",
+    "Benditos são os pacíficos, porque eles serão chamados filhos de Deus."
+   ]
+  }
+ }
+}

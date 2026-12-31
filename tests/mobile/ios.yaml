@@ -1,0 +1,28 @@
+# Opens the iPhone app and prays the first beads. Run with Maestro: maestro test tests/mobile/ios.yaml
+appId: io.github.binwin6724.holyrosary
+---
+- launchApp: { clearState: true }
+- extendedWaitUntil: { visible: 'Start the Rosary', timeout: 60000 }
+- waitForAnimationToEnd: { timeout: 8000 }
+- takeScreenshot: 1-home
+- tapOn: 'Start the Rosary'
+- extendedWaitUntil: { visible: 'Begin', timeout: 15000 }
+- takeScreenshot: 2-prepare
+- tapOn: 'Begin'
+- extendedWaitUntil: { visible: '.*Sign of the Cross.*', timeout: 20000 }
+- waitForAnimationToEnd: { timeout: 8000 }
+- takeScreenshot: 3-first-prayer
+- tapOn: 'Next prayer'
+- extendedWaitUntil: { visible: '.*Creed.*', timeout: 15000 }
+- swipe: { start: '50%, 45%', end: '50%, 20%', duration: 300 }
+- extendedWaitUntil: { visible: '.*Our Father.*', timeout: 15000 }
+- waitForAnimationToEnd: { timeout: 8000 }
+- takeScreenshot: 4-our-father
+- tapOn: 'Pause'
+- extendedWaitUntil: { visible: 'Paused', timeout: 15000 }
+- takeScreenshot: 5-paused
+# Closing the app must not lose the place
+- stopApp
+- launchApp
+- extendedWaitUntil: { visible: '.*Continue your Rosary.*', timeout: 60000 }
+- takeScreenshot: 6-continue

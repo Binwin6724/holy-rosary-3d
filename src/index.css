@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-gold: var(--gold);
+  --color-line: var(--line);
+  --color-glass: var(--glass);
+  --font-serif: 'EB Garamond', 'Noto Serif Malayalam', 'Noto Serif Tamil', 'Noto Serif Devanagari', Georgia, serif;
+  --font-sans: 'Alegreya Sans', 'Noto Serif Malayalam', 'Noto Serif Tamil', 'Noto Serif Devanagari', system-ui, sans-serif;
+}
+
+:root {
+  /* Room for notches and system bars; the Android app sets the first name itself. */
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --ground: #17120e;
+  --ink: #f4ebdb;
+  --soft: #c9baa1;
+  --gold: #dcb26a;
+  --on-gold: #241806;
+  --line: rgb(231 206 160 / 0.17);
+  --glass: rgb(28 21 16 / 0.6);
+  --solid: #1f1813;
+  --field: rgb(255 240 210 / 0.05);
+  --veil: rgb(16 12 9 / 0.72);
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --ground: #f7f1e5;
+  --ink: #30261a;
+  --soft: #6b5b45;
+  --gold: #86601b;
+  --on-gold: #fffaf0;
+  --line: rgb(96 70 28 / 0.2);
+  --glass: rgb(252 247 237 / 0.82);
+  --solid: #fdf9f0;
+  --field: rgb(120 88 34 / 0.06);
+  --veil: rgb(247 241 229 / 0.84);
+  color-scheme: light;
+}
+
+html { background: var(--ground); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.5; -webkit-font-smoothing: antialiased; overscroll-behavior: none; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+::selection { background: color-mix(in srgb, var(--gold) 35%, transparent); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* Indic scripts need more height and slightly smaller type than Garamond */
+:lang(ml), :lang(ta), :lang(hi) { line-height: 1.7; }
+.prayer { font-family: var(--font-serif); line-height: 1.5; text-wrap: pretty; }
+.prayer:lang(ml), .prayer:lang(ta), .prayer:lang(hi) { font-size: 0.8em; line-height: 1.85; }
+.display { font-family: var(--font-serif); font-weight: 400; line-height: 1.08; letter-spacing: -0.012em; text-wrap: balance; }
+.display:lang(ml), .display:lang(ta), .display:lang(hi) { font-size: 0.68em; line-height: 1.4; letter-spacing: 0; }
+
+.place { font-family: var(--font-serif); font-size: 1.3rem; line-height: 1.2; }
+.place:lang(ml), .place:lang(ta), .place:lang(hi) { font-size: 1rem; line-height: 1.45; }
+@media (min-width: 768px) {
+  .place { font-size: 1.5rem; }
+  .place:lang(ml), .place:lang(ta), .place:lang(hi) { font-size: 1.2rem; }
+}
+
+.glass { background: var(--glass); backdrop-filter: blur(18px) saturate(1.15); -webkit-backdrop-filter: blur(18px) saturate(1.15); border: 1px solid var(--line); }
+:root[data-tier='low'] .glass { backdrop-filter: none; -webkit-backdrop-filter: none; background: color-mix(in srgb, var(--solid) 92%, transparent); }
+
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.4rem 1.35rem; border-radius: 999px;
+  font-weight: 500; line-height: 1.25; text-align: center; transition: background-color 0.25s, border-color 0.25s, opacity 0.25s;
+}
+.btn-gold { background: var(--gold); color: var(--on-gold); }
+.btn-gold:hover { background: color-mix(in srgb, var(--gold) 86%, white); }
+.btn-line { border: 1px solid var(--line); color: var(--ink); }
+.btn-line:hover { border-color: var(--gold); }
+@utility icon-btn {
+  display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; color: var(--ink); flex: none; transition: background-color 0.25s, color 0.25s;
+  &:hover { background: color-mix(in srgb, var(--gold) 16%, transparent); }
+  &:disabled { opacity: 0.3; background: none; }
+  &[aria-pressed='true'] { color: var(--gold); }
+}
+.field { width: 100%; background: var(--field); border: 1px solid var(--line); border-radius: 0.75rem; padding: 0.7rem 0.95rem; color: var(--ink); font: inherit; }
+.field:focus { outline: none; border-color: var(--gold); }
+select.field { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--soft) 50%), linear-gradient(135deg, var(--soft) 50%, transparent 50%); background-size: 6px 6px; background-position: calc(100% - 20px) 55%, calc(100% - 14px) 55%; background-repeat: no-repeat; padding-right: 2.4rem; }
+select.field option { background: var(--solid); color: var(--ink); }
+
+input[type='range'] { appearance: none; width: 100%; height: 2rem; background: none; cursor: pointer; }
+input[type='range']::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, var(--gold) var(--fill, 50%), var(--line) var(--fill, 50%)); }
+input[type='range']::-moz-range-track { height: 2px; background: linear-gradient(90deg, var(--gold) var(--fill, 50%), var(--line) var(--fill, 50%)); }
+input[type='range']::-webkit-slider-thumb { appearance: none; width: 1.05rem; height: 1.05rem; margin-top: -0.48rem; border-radius: 50%; background: var(--gold); }
+input[type='range']::-moz-range-thumb { width: 1.05rem; height: 1.05rem; border: 0; border-radius: 50%; background: var(--gold); }
+
+.quiet-scroll { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* EB Garamond sets classical V for U in text marked as Latin; prayer books print U. */
+:lang(la) { font-feature-settings: 'locl' 0; }

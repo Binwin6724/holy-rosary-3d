@@ -1,0 +1,83 @@
+name: Phone apps
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v6
+      - run: npm ci
+      - run: npm run app:sync
+      - run: chmod +x gradlew && ./gradlew assembleDebug bundleRelease --console=plain
+        working-directory: android
+      - run: mkdir -p shots && cp android/app/build/outputs/apk/debug/app-debug.apk holy-rosary.apk
+      - uses: actions/upload-artifact@v7
+        with: { name: holy-rosary-android, path: holy-rosary.apk }
+      - uses: actions/upload-artifact@v7
+        with: { name: holy-rosary-play-store-unsigned, path: android/app/build/outputs/bundle/release/app-release.aab }
+      - name: Allow the emulator to use hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Pray a few beads on an Android phone
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: node tests/mobile/android.mjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: screens-android, path: shots }
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm run app:sync
+      - name: Build for the simulator
+        working-directory: ios/App
+        run: >
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator
+          -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet build
+      - run: ditto -c -k --keepParent ios/App/build/Build/Products/Debug-iphonesimulator/App.app holy-rosary-simulator.zip
+      - uses: actions/upload-artifact@v7
+        with: { name: holy-rosary-ios-simulator, path: holy-rosary-simulator.zip }
+      - name: Start an iPhone
+        run: |
+          id=$(xcrun simctl list devices available -j | node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devices;const p=Object.entries(d).filter(([k])=>k.includes("iOS")).sort(([a],[b])=>b.localeCompare(a,"en",{numeric:true})).flatMap(([,v])=>v).filter(x=>/^iPhone/.test(x.name));console.log(p[0].udid)')
+          xcrun simctl boot "$id" && xcrun simctl bootstatus "$id" -b
+          xcrun simctl install "$id" ios/App/build/Build/Products/Debug-iphonesimulator/App.app
+          echo "SIM=$id" >> "$GITHUB_ENV"
+      - name: Pray a few beads on the iPhone
+        env: { MAESTRO_CLI_NO_ANALYTICS: '1', MAESTRO_DRIVER_STARTUP_TIMEOUT: '240000' }
+        run: |
+          curl -fsSL https://get.maestro.mobile.dev | bash
+          mkdir -p shots && cd shots
+          "$HOME/.maestro/bin/maestro" --device "$SIM" test --debug-output debug ../tests/mobile/ios.yaml
+      - if: always()
+        run: mkdir -p shots; xcrun simctl io "$SIM" screenshot shots/last.png || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: screens-ios, path: shots }
