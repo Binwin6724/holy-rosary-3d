@@ -42,10 +42,16 @@ async function launch() {
   })
 }
 const has = (t) => js(`document.body.innerText.includes(${JSON.stringify(t)})`)
+/** Where the page starts on the screen: below the status bar unless it is drawn behind it. */
+async function pageTop() {
+  const height = Number(sh('wm', 'size').match(/x(\d+)/)[1])
+  if ((await js('innerHeight * devicePixelRatio')) > height - 20) return 0
+  return Number(sh('dumpsys', 'window').match(/type=statusBars[^\n]*?frame=\[0,0\]\[\d+,(\d+)\]/)?.[1] ?? 0)
+}
 /** Touches the middle of a button through the system, as a finger would. */
 async function touch(name) {
   const p = await until(`button ${name}`, () => js(`(() => { const b = [...document.querySelectorAll('button')].find((b) => (b.getAttribute('aria-label') ?? b.innerText).trim().startsWith(${JSON.stringify(name)}) && b.offsetParent); if (!b) return null; b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(); return [(r.x + r.width / 2) * devicePixelRatio, (r.y + r.height / 2) * devicePixelRatio] })()`))
-  sh('input', 'tap', ...p.map((v) => String(Math.round(v))))
+  sh('input', 'tap', String(Math.round(p[0])), String(Math.round(p[1] + top)))
 }
 
 adb('install', '-r', 'holy-rosary.apk')
@@ -54,7 +60,8 @@ await launch()
 await until('home', () => has('Start the Rosary'))
 await sleep(9000)
 shot('1-home')
-console.log('insets', await js(`getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-top')`), '3D', await js(`!!document.querySelector('canvas')`))
+const top = await pageTop()
+console.log('page starts at', top, 'web view', await js(`navigator.userAgent.match(/Chrome.(\\d+)/)[1]`), 'insets', await js(`getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-top')`), '3D', await js(`!!document.querySelector('canvas')`))
 await touch('Start the Rosary'); await sleep(1500); shot('2-prepare')
 await touch('Begin')
 await until('first prayer', () => has('In the name of the Father'))

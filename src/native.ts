@@ -17,8 +17,11 @@ export function beadTap() {
 
 export const keepAwake = (on: boolean) => void (on ? KeepAwake.keepAwake() : KeepAwake.allowSleep()).catch(() => {})
 
+/** Before version 140 Android's web view cannot draw behind the system bars. They stay dark, so their icons stay light. */
+const framed = Capacitor.getPlatform() === 'android' && Number(/Chrome\/(\d+)/.exec(navigator.userAgent)?.[1] ?? 0) < 140
+
 export function systemBars(light: boolean) {
-  if (isNative) void SystemBars.setStyle({ style: light ? SystemBarsStyle.Light : SystemBarsStyle.Dark }).catch(() => {})
+  if (isNative) void SystemBars.setStyle({ style: light && !framed ? SystemBarsStyle.Light : SystemBarsStyle.Dark }).catch(() => {})
 }
 
 // Phones may clear web storage when space runs low, so intentions and history are also kept in the app's own files.

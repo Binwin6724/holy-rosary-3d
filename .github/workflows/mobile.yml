@@ -12,6 +12,9 @@ concurrency:
 jobs:
   android:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { api: [35, 36] }
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
@@ -26,8 +29,10 @@ jobs:
         working-directory: android
       - run: mkdir -p shots && cp android/app/build/outputs/apk/debug/app-debug.apk holy-rosary.apk
       - uses: actions/upload-artifact@v7
+        if: matrix.api == 36
         with: { name: holy-rosary-android, path: holy-rosary.apk }
       - uses: actions/upload-artifact@v7
+        if: matrix.api == 36
         with: { name: holy-rosary-play-store-unsigned, path: android/app/build/outputs/bundle/release/app-release.aab }
       - name: Allow the emulator to use hardware acceleration
         run: |
@@ -36,7 +41,7 @@ jobs:
       - name: Pray a few beads on an Android phone
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
@@ -44,12 +49,17 @@ jobs:
           script: node tests/mobile/android.mjs
       - uses: actions/upload-artifact@v7
         if: always()
-        with: { name: screens-android, path: shots }
+        with: { name: 'screens-android-${{ matrix.api }}', path: shots }
   ios:
     runs-on: macos-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
+      - name: Start an iPhone while the app is built
+        run: |
+          id=$(xcrun simctl list devices available -j | node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devices;const p=Object.entries(d).filter(([k])=>k.includes("iOS")).sort(([a],[b])=>b.localeCompare(a,"en",{numeric:true})).flatMap(([,v])=>v).filter(x=>/^iPhone/.test(x.name));console.log(p[0].udid)')
+          echo "SIM=$id" >> "$GITHUB_ENV"
+          xcrun simctl boot "$id"
       - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - uses: actions/setup-java@v6
@@ -64,13 +74,12 @@ jobs:
       - run: ditto -c -k --keepParent ios/App/build/Build/Products/Debug-iphonesimulator/App.app holy-rosary-simulator.zip
       - uses: actions/upload-artifact@v7
         with: { name: holy-rosary-ios-simulator, path: holy-rosary-simulator.zip }
-      - name: Start an iPhone
+      - name: Wait for the iPhone and install the app
         run: |
-          id=$(xcrun simctl list devices available -j | node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devices;const p=Object.entries(d).filter(([k])=>k.includes("iOS")).sort(([a],[b])=>b.localeCompare(a,"en",{numeric:true})).flatMap(([,v])=>v).filter(x=>/^iPhone/.test(x.name));console.log(p[0].udid)')
-          xcrun simctl boot "$id" && xcrun simctl bootstatus "$id" -b
-          xcrun simctl install "$id" ios/App/build/Build/Products/Debug-iphonesimulator/App.app
-          echo "SIM=$id" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$SIM"
+          xcrun simctl install "$SIM" ios/App/build/Build/Products/Debug-iphonesimulator/App.app
       - name: Pray a few beads on the iPhone
+        timeout-minutes: 10
         env: { MAESTRO_CLI_NO_ANALYTICS: '1', MAESTRO_DRIVER_STARTUP_TIMEOUT: '240000' }
         run: |
           curl -fsSL https://get.maestro.mobile.dev | bash
