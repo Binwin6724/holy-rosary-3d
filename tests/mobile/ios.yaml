@@ -3,26 +3,26 @@ appId: io.github.binwin6724.holyrosary
 ---
 - launchApp: { clearState: true }
 - extendedWaitUntil: { visible: 'Start the Rosary', timeout: 60000 }
-- waitForAnimationToEnd: { timeout: 8000 }
+- waitForAnimationToEnd: { timeout: 4000 }
 - takeScreenshot: 1-home
 - tapOn: 'Start the Rosary'
 - extendedWaitUntil: { visible: 'Begin', timeout: 15000 }
 - takeScreenshot: 2-prepare
 - tapOn: 'Begin'
 - extendedWaitUntil: { visible: '.*Sign of the Cross.*', timeout: 20000 }
-- waitForAnimationToEnd: { timeout: 8000 }
+- waitForAnimationToEnd: { timeout: 4000 }
 - takeScreenshot: 3-first-prayer
-- tapOn: 'Next prayer'
-- extendedWaitUntil: { visible: '.*Creed.*', timeout: 15000 }
+# The buttons fade while praying, so move as a person would: one swipe, one bead
 - swipe: { start: '50%, 45%', end: '50%, 20%', duration: 300 }
-- extendedWaitUntil: { visible: '.*Our Father.*', timeout: 15000 }
-- waitForAnimationToEnd: { timeout: 8000 }
+- extendedWaitUntil: { visible: '.*I believe in God.*', timeout: 15000 }
+- swipe: { start: '50%, 45%', end: '50%, 20%', duration: 300 }
+- extendedWaitUntil: { visible: '.*Our Father, who art.*', timeout: 15000 }
 - takeScreenshot: 4-our-father
-- tapOn: 'Pause'
-- extendedWaitUntil: { visible: 'Paused', timeout: 15000 }
-- takeScreenshot: 5-paused
 # Closing the app must not lose the place
 - stopApp
 - launchApp
-- extendedWaitUntil: { visible: '.*Continue your Rosary.*', timeout: 60000 }
-- takeScreenshot: 6-continue
+- extendedWaitUntil: { visible: 'Continue your Rosary', timeout: 60000 }
+- takeScreenshot: 5-continue
+- tapOn: 'Continue your Rosary'
+- extendedWaitUntil: { visible: '.*Our Father, who art.*', timeout: 20000 }
+- takeScreenshot: 6-same-bead

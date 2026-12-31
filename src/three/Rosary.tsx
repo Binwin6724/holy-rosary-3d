@@ -155,13 +155,19 @@ function haloTexture() {
   const c = document.createElement('canvas')
   c.width = c.height = 128
   const g = c.getContext('2d')!
-  const r = g.createRadialGradient(64, 64, 0, 64, 64, 64)
-  r.addColorStop(0, 'rgba(255,205,120,.75)')
-  r.addColorStop(0.3, 'rgba(255,180,85,.28)')
-  r.addColorStop(0.65, 'rgba(255,160,60,.06)')
-  r.addColorStop(1, 'rgba(255,150,50,0)')
-  g.fillStyle = r
-  g.fillRect(0, 0, 128, 128)
+  // Opaque and fading to black, since it is added to the scene. With see-through pixels, Safari rounds the
+  // faintest colours to green specks.
+  const img = g.createImageData(128, 128)
+  const stops = [[0, 255, 205, 120, 0.75], [0.3, 255, 180, 85, 0.28], [0.65, 255, 160, 60, 0.06], [1, 255, 150, 50, 0]]
+  for (let i = 0; i < 128 * 128; i++) {
+    const d = Math.min(Math.hypot((i % 128) - 63.5, Math.floor(i / 128) - 63.5) / 64, 1)
+    const n = Math.max(1, stops.findIndex((s) => s[0] >= d))
+    const [from, to] = [stops[n - 1], stops[n]]
+    const at = (k: number) => from[k] + ((to[k] - from[k]) * (d - from[0])) / (to[0] - from[0])
+    for (let k = 0; k < 3; k++) img.data[i * 4 + k] = at(k + 1) * Math.pow(at(4), 1 / 2.2)
+    img.data[i * 4 + 3] = 255
+  }
+  g.putImageData(img, 0, 0)
   halo = new CanvasTexture(c)
   halo.colorSpace = SRGBColorSpace
   return halo

@@ -101,6 +101,7 @@ export function Session({ flat }: { flat: boolean }) {
   const { session, paused, settings, set, next, prev, setPaused, setAuto, restart, exit, touchBead, goTo, pendingJump, clearJump, tick, open, intentions } = useStore()
   const [sheet, setSheet] = useState(false)
   const wide = useMedia('(min-width: 1080px)')
+  const touch = useMedia('(hover: none) and (pointer: coarse)')
   const steps = session ? stepsOf(session) : []
   const index = session?.index ?? 0
   const step = steps[index]
@@ -233,7 +234,7 @@ export function Session({ flat }: { flat: boolean }) {
               <button type="button" className="icon-btn !bg-gold" style={{ color: 'var(--on-gold)' }} onClick={forward} aria-label={t('pray.next')} title={t('pray.next')}><UpIcon /></button>
               {!settings.showText && <button type="button" className="icon-btn glass" onClick={() => set({ showText: true })} aria-label={t('pray.showText')} title={t('pray.showText')}><TextIcon /></button>}
             </div>
-            {hint && <p className="mt-2 text-center leading-snug text-soft" style={{ textShadow: '0 0 10px var(--ground)' }}>{t('pray.hint')}</p>}
+            {hint && <p className="mt-2 text-center leading-snug text-soft" style={{ textShadow: '0 0 10px var(--ground)' }}>{t(touch ? 'pray.hintTouch' : 'pray.hint')}</p>}
           </div>
         )}
       </div>
