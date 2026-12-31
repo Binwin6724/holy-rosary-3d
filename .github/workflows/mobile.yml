@@ -27,13 +27,27 @@ jobs:
       - run: npm run app:sync
       - run: chmod +x gradlew && ./gradlew assembleDebug bundleRelease --console=plain
         working-directory: android
+      - name: Sign a copy of the release with a throwaway key, to try it on the emulator
+        working-directory: android
+        env: { ROSARY_KEYSTORE: /tmp/try.p12, ROSARY_KEYSTORE_PASSWORD: throwaway, ROSARY_KEY_ALIAS: try, ROSARY_KEY_PASSWORD: throwaway }
+        run: |
+          cp app/build/outputs/bundle/release/app-release.aab ../holy-rosary-unsigned.aab
+          keytool -genkeypair -keystore /tmp/try.p12 -storetype PKCS12 -storepass throwaway -alias try -keyalg RSA -keysize 2048 -validity 2 -dname CN=Try
+          ./gradlew assembleRelease --console=plain && cp app/build/outputs/apk/release/app-release.apk ../release.apk
+          "$(ls -d $ANDROID_HOME/build-tools/* | tail -1)/aapt2" dump badging ../release.apk | grep -E "^package|permission|Sdk"
+      - name: Check the bundle signing script with a throwaway key
+        run: |
+          mkdir /tmp/k && echo throwaway > /tmp/k/password.txt
+          openssl req -x509 -newkey rsa:4096 -sha256 -days 10000 -subj /CN=Try -keyout /tmp/k/upload-key.pem -out /tmp/k/upload-cert.pem -passout file:/tmp/k/password.txt
+          python3 scripts/sign-bundle.py holy-rosary-unsigned.aab /tmp/signed.aab /tmp/k
+          jarsigner -verify /tmp/signed.aab | tee /tmp/verify.txt && grep -q '^jar verified' /tmp/verify.txt
       - run: mkdir -p shots && cp android/app/build/outputs/apk/debug/app-debug.apk holy-rosary.apk
       - uses: actions/upload-artifact@v7
         if: matrix.api == 36
         with: { name: holy-rosary-android, path: holy-rosary.apk }
       - uses: actions/upload-artifact@v7
         if: matrix.api == 36
-        with: { name: holy-rosary-play-store-unsigned, path: android/app/build/outputs/bundle/release/app-release.aab }
+        with: { name: holy-rosary-play-store-unsigned, path: holy-rosary-unsigned.aab }
       - name: Allow the emulator to use hardware acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules

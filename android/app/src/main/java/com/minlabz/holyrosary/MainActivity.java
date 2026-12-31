@@ -1,4 +1,4 @@
-package io.github.binwin6724.holyrosary;
+package com.minlabz.holyrosary;
 
 import com.getcapacitor.BridgeActivity;
 

@@ -1,10 +1,10 @@
 // Opens the Android app on a connected device or emulator, prays the first beads and checks speech,
-// the back button and saved progress. Run: node tests/mobile/android.mjs (needs adb and holy-rosary.apk)
+// the back button and saved progress. Run: node tests/mobile/android.mjs (needs adb, holy-rosary.apk and release.apk)
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 
-const APP = 'io.github.binwin6724.holyrosary'
+const APP = 'com.minlabz.holyrosary'
 const adb = (...a) => execFileSync('adb', a, { maxBuffer: 1 << 26 })
 const sh = (...a) => adb('shell', ...a).toString().trim()
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -98,5 +98,13 @@ await until('same bead', () => has('Our Father, who art'))
 const errors = adb('logcat', '-d', '-s', 'Capacitor/Console:E', 'AndroidRuntime:E').toString().split('\n').filter((l) => / E /.test(l))
 console.log('errors:', errors.length ? errors.join('\n') : 'none')
 assert.equal(errors.filter((l) => /FATAL/.test(l)).length, 0)
+
+// The store build cannot be inspected, so check that it opens and stays open.
+adb('uninstall', APP)
+adb('install', 'release.apk')
+sh('am', 'start', '-W', '-n', `${APP}/.MainActivity`)
+await sleep(15000)
+assert.ok(sh('pidof', APP), 'the release build closed by itself')
+shot('7-release')
 console.log('Android app: all checks passed')
 process.exit(0)

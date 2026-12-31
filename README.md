@@ -27,9 +27,9 @@ Every push also builds both apps on GitHub, opens them on an emulator and simula
 
 To build locally, use `npm run app:android` (Android Studio) or `npm run app:ios` (Xcode on a Mac). Run `npm run app:sync` after changing web code.
 
-**Google Play:** create an upload key, set `ROSARY_KEYSTORE`, `ROSARY_KEYSTORE_PASSWORD`, `ROSARY_KEY_ALIAS` and `ROSARY_KEY_PASSWORD`, then run `gradlew bundleRelease` in `android`. Keep the key safe and out of the repository.
+**Google Play:** download the unsigned bundle and sign it with `python scripts/sign-bundle.py unsigned.aab holy-rosary.aab KEY_FOLDER`. The upload key stays outside the repository. Listing text and form answers are in `store/PLAY_LISTING.md`.
 **App Store:** open the project in Xcode, choose your team under Signing & Capabilities, then Product > Archive.
-Raise `versionCode`/`versionName` in `android/app/build.gradle` and the version in Xcode for each release. The app id `io.github.binwin6724.holyrosary` cannot change after the first store release.
+Raise `versionCode`/`versionName` in `android/app/build.gradle` and the version in Xcode for each release. The app id `com.minlabz.holyrosary` cannot change after the first store release.
 
 ## Praying
 

@@ -30,7 +30,7 @@ export const ui = {
   settings: {
     language: 'Language', second: 'Second language beside the prayer', noSecond: 'None', design: 'Rosary design', favorite: 'Mark as favourite', unfavorite: 'Remove from favourites', place: 'Place of prayer', theme: 'Appearance', dark: 'Dark', light: 'Light', system: 'Device',
     textSize: 'Text size', sound: 'Sound', narration: 'Narration', music: 'Background music', effects: 'Bells and beads', volume: 'Volume', speed: 'Reading speed', noVoice: 'This device has no voice for this language. Guided mode will pause for each prayer instead.',
-    quality: 'Rendering quality', auto: 'Automatic', high: 'High', medium: 'Medium', low: 'Low', motion: 'Reduce motion', tracking: 'Keep a prayer journal', reflect: 'Silence for each mystery', seconds: '{{n}} seconds', install: 'Install the app', close: 'Close', scripture: 'Scripture', credits: 'Sources and credits', general: 'Prayer',
+    quality: 'Rendering quality', auto: 'Automatic', high: 'High', medium: 'Medium', low: 'Low', motion: 'Reduce motion', tracking: 'Keep a prayer journal', reflect: 'Silence for each mystery', seconds: '{{n}} seconds', install: 'Install the app', close: 'Close', scripture: 'Scripture', credits: 'Sources and credits', privacy: 'Privacy policy', general: 'Prayer',
   },
   materials: { wood: 'Olive wood', rosewood: 'Rosewood', onyx: 'Black onyx', pearl: 'Pearl white', crystal: 'Crystal', silver: 'Silver and gold' },
   places: { church: 'Candlelit church', chapel: 'Peaceful chapel', table: 'Prayer table', cross: 'Illuminated cross', sunrise: 'Sunrise', minimal: 'Plain' },

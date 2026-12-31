@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">Holy Rosary</string>
     <string name="title_activity_main">Holy Rosary</string>
-    <string name="package_name">io.github.binwin6724.holyrosary</string>
-    <string name="custom_url_scheme">io.github.binwin6724.holyrosary</string>
+    <string name="package_name">com.minlabz.holyrosary</string>
+    <string name="custom_url_scheme">com.minlabz.holyrosary</string>
 </resources>

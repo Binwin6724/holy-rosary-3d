@@ -5,3 +5,5 @@ dist-native
 *.keystore
 *.jks
 .DS_Store
+*.aab
+*.pem

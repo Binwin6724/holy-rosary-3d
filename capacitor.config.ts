@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli'
 
 const config: CapacitorConfig = {
-  appId: 'io.github.binwin6724.holyrosary',
+  appId: 'com.minlabz.holyrosary',
   appName: 'Holy Rosary',
   webDir: 'dist-native',
   backgroundColor: '#17120e',

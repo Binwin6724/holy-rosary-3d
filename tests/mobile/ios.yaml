@@ -1,5 +1,5 @@
 # Opens the iPhone app and prays the first beads. Run with Maestro: maestro test tests/mobile/ios.yaml
-appId: io.github.binwin6724.holyrosary
+appId: com.minlabz.holyrosary
 ---
 - launchApp: { clearState: true }
 - extendedWaitUntil: { visible: 'Start the Rosary', timeout: 60000 }
