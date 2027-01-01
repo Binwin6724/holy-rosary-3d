@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react'
+import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useShallow } from 'zustand/react/shallow'
 import { unlock } from '../audio/ambience'
 import { dayKey, dayOfYear, monthGrid, mysteriesForDay, streak } from '../engine/calendar'
 import { PACKS, dailyPassage, formatDay, formatMonth, weekdayInitials } from '../locales'
 import { stepsOf, useStore, type Intention } from '../store'
+import { cover } from '../three/stage'
 import { PrepareSheet } from './Prepare'
 import { DesignPicker, LanguageSelect, PlacePicker, SettingsSheet } from './Settings'
 import { Choice } from './controls'
@@ -11,9 +13,9 @@ import { CloseIcon, GearIcon, LeftIcon, RightIcon } from './icons'
 
 const Heading = ({ children }: { children: React.ReactNode }) => <h2 className="text-[2.1rem] md:text-[2.5rem]"><span className="display">{children}</span></h2>
 
-function Intentions() {
+const Intentions = memo(function Intentions() {
   const { t } = useTranslation()
-  const { intentions, addIntention, editIntention, deleteIntention } = useStore()
+  const { intentions, addIntention, editIntention, deleteIntention } = useStore(useShallow((s) => ({ intentions: s.intentions, addIntention: s.addIntention, editIntention: s.editIntention, deleteIntention: s.deleteIntention })))
   const [text, setText] = useState('')
   const [editing, setEditing] = useState<Intention | null>(null)
   return (
@@ -48,12 +50,11 @@ function Intentions() {
       </div>
     </div>
   )
-}
+})
 
-function Journal() {
+const Journal = memo(function Journal() {
   const { t } = useTranslation()
-  const { history, deleteHistory, clearHistory } = useStore()
-  const { lang, tracking } = useStore((s) => s.settings)
+  const { history, deleteHistory, clearHistory, lang, tracking } = useStore(useShallow((s) => ({ history: s.history, deleteHistory: s.deleteHistory, clearHistory: s.clearHistory, lang: s.settings.lang, tracking: s.settings.tracking })))
   const [month, setMonth] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1))
   const [all, setAll] = useState(false)
   const [asking, setAsking] = useState(false)
@@ -116,7 +117,7 @@ function Journal() {
       </div>
     </>
   )
-}
+})
 
 export function Home() {
   const { t } = useTranslation()
@@ -124,6 +125,17 @@ export function Home() {
   const { lang } = settings
   const [preparing, setPreparing] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
+  // Once the first screen has scrolled away, the page covers the rosary completely.
+  const first = useRef<HTMLElement>(null)
+  useEffect(() => {
+    let undo: (() => void) | undefined
+    const o = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting && !undo) undo = cover()
+      else if (e.isIntersecting && undo) { undo(); undo = undefined }
+    }, { rootMargin: '40px' })
+    o.observe(first.current!)
+    return () => { o.disconnect(); undo?.() }
+  }, [])
   const today = mysteriesForDay()
   const verse = dailyPassage(lang, dayOfYear())
   const resume = session && (() => {
@@ -137,7 +149,7 @@ export function Home() {
   const veil = settings.environment === 'minimal' || settings.theme === 'light'
   return (
     <div className="relative z-10">
-      <section className="relative flex min-h-svh flex-col" id="today">
+      <section ref={first} className="relative flex min-h-svh flex-col" id="today">
         {/* Shade behind the words only, so the rosary stays clear */}
         <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block" style={{ background: `linear-gradient(90deg, var(--ground) ${veil ? '30%' : '12%'}, transparent 62%)`, opacity: 0.9 }} />
         <div aria-hidden className="pointer-events-none absolute inset-0 md:hidden" style={{ background: 'linear-gradient(0deg, var(--ground) 40%, transparent 72%)', opacity: 0.94 }} />

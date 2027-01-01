@@ -72,6 +72,14 @@ await sleep(9000)
 shot('1-home')
 const top = await pageTop()
 console.log('page starts at', top, 'web view', await js(`navigator.userAgent.match(/Chrome.(\\d+)/)[1]`), 'insets', await js(`getComputedStyle(document.documentElement).getPropertyValue('--safe-area-inset-top')`), '3D', await js(`!!document.querySelector('canvas')`))
+// Every place of prayer must arrive, and its button must stop waiting
+for (const i of [1, 2, 3, 4, 5, 0]) {
+  const t = Date.now()
+  await js(`document.querySelectorAll('#rosary [role=radiogroup]')[0].children[${i}].click()`)
+  await sleep(150)
+  await until(`place ${i}`, () => js(`!document.querySelector('[aria-busy=true]')`), 40000)
+  console.log('place', i, 'ready after', Date.now() - t, 'ms')
+}
 await doUntil('prepare opens', () => touch('Start the Rosary'), () => has('Prepare to pray')); await sleep(1500); shot('2-prepare')
 await doUntil('first prayer', () => touch('Begin'), () => has('In the name of the Father'))
 await sleep(5000); shot('3-first-prayer')

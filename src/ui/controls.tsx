@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useStore } from '../store'
+import { cover } from '../three/stage'
 import { CloseIcon } from './icons'
 
 export function Slider({ label, value, min, max, step, onChange, show }: { label: string; value: number; min: number; max: number; step: number; onChange: (v: number) => void; show?: string }) {
@@ -27,15 +28,16 @@ export function Toggle({ label, checked, onChange, disabled }: { label: string; 
   )
 }
 
-/** One choice out of several, as a row of words. */
-export function Choice<T extends string>({ label, options, value, onChange }: { label: string; options: { id: T; label: string }[]; value: T; onChange: (v: T) => void }) {
+/** One choice out of several, as a row of words. While `busy`, the chosen one shows that it is on its way. */
+export function Choice<T extends string>({ label, options, value, onChange, busy = false }: { label: string; options: { id: T; label: string }[]; value: T; onChange: (v: T) => void; busy?: boolean }) {
   return (
     <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2">
       {options.map((o) => (
-        <button key={o.id} type="button" role="radio" aria-checked={o.id === value} onClick={() => onChange(o.id)}
-          className="min-h-11 rounded-full border px-4 py-1.5 leading-tight transition-colors duration-300"
+        <button key={o.id} type="button" role="radio" aria-checked={o.id === value} aria-busy={busy && o.id === value} onClick={() => onChange(o.id)}
+          className="relative min-h-11 rounded-full border px-4 py-1.5 leading-tight transition-colors duration-300"
           style={{ borderColor: o.id === value ? 'var(--gold)' : 'var(--line)', color: o.id === value ? 'var(--gold)' : 'var(--ink)', background: o.id === value ? 'color-mix(in srgb, var(--gold) 10%, transparent)' : 'transparent' }}>
-          {o.label}
+          <span className="transition-opacity duration-200" style={{ opacity: busy && o.id === value ? 0.15 : 1 }}>{o.label}</span>
+          {busy && o.id === value && <span className="absolute inset-0 grid place-items-center"><span className="spinner size-5" /></span>}
         </button>
       ))}
     </div>
@@ -65,6 +67,19 @@ export function Sheet({ open, title, onClose, children, footer }: { open: boolea
     }
     window.addEventListener('keydown', key, true)
     return () => { window.removeEventListener('keydown', key, true); before?.focus?.() }
+  }, [open])
+  // On a phone the panel hides the rosary completely, so it need not be drawn.
+  useEffect(() => {
+    if (!open) return
+    let undo: (() => void) | undefined
+    const check = () => {
+      const all = !!box.current && box.current.offsetWidth >= window.innerWidth
+      if (all && !undo) undo = cover()
+      else if (!all && undo) { undo(); undo = undefined }
+    }
+    const t = setTimeout(check, 500)
+    window.addEventListener('resize', check)
+    return () => { clearTimeout(t); window.removeEventListener('resize', check); undo?.() }
   }, [open])
   return (
     <AnimatePresence>

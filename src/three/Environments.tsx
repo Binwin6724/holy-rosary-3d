@@ -1,31 +1,11 @@
-import { Suspense, useEffect, useMemo, useRef } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { Billboard, Environment, useTexture } from '@react-three/drei'
-import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, DoubleSide, Euler, MeshPhysicalMaterial, MirroredRepeatWrapping, PointLight, SRGBColorSpace, ShaderMaterial, SpotLight, Vector4 } from 'three'
+import { Billboard } from '@react-three/drei'
+import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, DoubleSide, Group, MeshPhysicalMaterial, PointLight, ShaderMaterial, SpotLight, Vector4, type Texture } from 'three'
 import type { EnvironmentId } from '../store'
-import type { Tier } from './Rosary'
-
-interface Look {
-  hdr: string
-  /** Strength of image-based light */
-  light: number
-  /** Out-of-focus photograph of the place, and how bright it appears */
-  photo?: string
-  exposure?: number
-  turn: number
-  key: { color: string; intensity: number; position: [number, number, number] }
-  rim: { color: string; intensity: number }
-  fog?: string
-}
-
-const LOOKS: Record<EnvironmentId, Look> = {
-  church: { hdr: 'church', light: 0.42, photo: 'church', exposure: 0.36, turn: 2.75, key: { color: '#ffcf96', intensity: 95, position: [-3.6, 4.2, 5.4] }, rim: { color: '#ff9d4a', intensity: 46 } },
-  chapel: { hdr: 'chapel', light: 0.62, photo: 'chapel', exposure: 0.55, turn: 1.55, key: { color: '#ffe3bd', intensity: 80, position: [-3.4, 4.6, 5] }, rim: { color: '#ffd9a0', intensity: 34 } },
-  table: { hdr: 'chapel', light: 0.3, photo: 'chapel', exposure: 0.16, turn: 0.4, key: { color: '#ffc98c', intensity: 82, position: [-3.8, 3.4, 5] }, rim: { color: '#ff8b3a', intensity: 48 } },
-  cross: { hdr: 'church', light: 0.34, turn: 0, key: { color: '#ffe2bb', intensity: 82, position: [-3.4, 4, 5.4] }, rim: { color: '#ffd59a', intensity: 60 }, fog: '#0e0b09' },
-  sunrise: { hdr: 'sunrise', light: 1.05, photo: 'sunrise', exposure: 0.92, turn: 2.2, key: { color: '#ffd3a8', intensity: 74, position: [-3.2, 3, 5.4] }, rim: { color: '#ff9f6b', intensity: 66 } },
-  minimal: { hdr: 'church', light: 0.5, turn: 1, key: { color: '#fff0dc', intensity: 88, position: [-3.4, 4.4, 5.4] }, rim: { color: '#ffe0b8', intensity: 30 }, fog: '#14110e' },
-}
+import { LOOKS } from './looks'
+import type { Assets } from './prepare'
+import type { Tier } from './stage'
 
 const flickerAt = (t: number, seed: number) =>
   0.82 + 0.1 * Math.sin(t * 7.3 + seed * 9) * Math.sin(t * 3.1 + seed * 4) + 0.08 * Math.sin(t * 13.7 + seed * 21) * Math.sin(t * 1.7 + seed)
@@ -200,14 +180,13 @@ function GlowingCross({ calm }: { calm: boolean }) {
 }
 
 /** The place itself, far out of focus. It fills the screen and slides slowly as the view turns. */
-function Photograph({ name, exposure }: { name: string; exposure: number }) {
-  const map = useTexture(`${import.meta.env.BASE_URL}env/${name}.webp`)
+function Photograph({ map, exposure }: { map: Texture | null; exposure: number }) {
   const mat = useRef<ShaderMaterial>(null)
-  const uniforms = useMemo(() => {
-    map.colorSpace = SRGBColorSpace
-    map.wrapS = map.wrapT = MirroredRepeatWrapping
-    map.needsUpdate = true
-    return { uMap: { value: map }, uView: { value: new Vector4() }, uE: { value: exposure } }
+  const uniforms = useMemo(() => ({ uMap: { value: null as Texture | null }, uView: { value: new Vector4() }, uE: { value: 0 } }), [])
+  useLayoutEffect(() => {
+    // The material keeps its own copy of the uniforms
+    mat.current!.uniforms.uMap.value = map
+    mat.current!.uniforms.uE.value = exposure
   }, [map, exposure])
   useFrame(({ camera, size }) => {
     if (!mat.current) return
@@ -219,10 +198,10 @@ function Photograph({ name, exposure }: { name: string; exposure: number }) {
     mat.current.uniforms.uView.value.set(0.5 - yaw * 0.32, 0.5 - pitch * 0.12, (h * aspect) / 2, h)
   })
   return (
-    <mesh frustumCulled={false} renderOrder={-20}>
+    <mesh frustumCulled={false} renderOrder={-20} visible={!!map}>
       <planeGeometry args={[2, 2]} />
       <shaderMaterial
-        key={name} ref={mat} uniforms={uniforms} depthTest={false} depthWrite={false}
+        ref={mat} uniforms={uniforms} depthTest={false} depthWrite={false}
         vertexShader="varying vec2 vUv; void main(){ vUv = uv - .5; gl_Position = vec4(position.xy, 1., 1.); }"
         fragmentShader={`varying vec2 vUv; uniform sampler2D uMap; uniform vec4 uView; uniform float uE;
           void main(){ gl_FragColor = vec4(texture2D(uMap, uView.xy + vUv * uView.zw).rgb * uE, 1.);
@@ -253,34 +232,47 @@ function Backdrop({ light }: { light: boolean }) {
   )
 }
 
-export function Setting({ id, tier, calm, light }: { id: EnvironmentId; tier: Tier; calm: boolean; light: boolean }) {
+interface SettingProps {
+  id: EnvironmentId
+  /** Every place visited so far stays in the scene, hidden, so returning to it costs nothing. */
+  visited: EnvironmentId[]
+  places: Map<EnvironmentId, Group>
+  assets: Assets
+  keyLight: RefObject<SpotLight | null>
+  tier: Tier
+  calm: boolean
+  light: boolean
+}
+
+export function Setting({ id, visited, places, assets, keyLight, tier, calm, light }: SettingProps) {
   const look = LOOKS[id]
-  const key = useRef<SpotLight>(null)
+  const scene = useThree((s) => s.scene)
   const candlelit = id === 'church' || id === 'table'
   useFrame(({ clock }) => {
-    if (key.current) key.current.intensity = look.key.intensity * (candlelit && !calm ? 0.88 + 0.14 * flickerAt(clock.elapsedTime, 0.3) : 1)
+    if (keyLight.current) keyLight.current.intensity = look.key.intensity * (candlelit && !calm ? 0.88 + 0.14 * flickerAt(clock.elapsedTime, 0.3) : 1)
   })
-  const turn = useMemo(() => new Euler(0, look.turn, 0), [look])
+  useLayoutEffect(() => {
+    scene.environment = assets.light
+    scene.environmentIntensity = light && id === 'minimal' ? 0.85 : look.light
+    scene.environmentRotation.set(0, look.turn, 0)
+  }, [scene, assets, light, id, look])
   return (
     <>
-      <color attach="background" args={[look.fog ?? '#0d0a08']} />
-      <Suspense fallback={null}>
-        <Environment
-          files={`${import.meta.env.BASE_URL}env/${look.hdr}.hdr`}
-          environmentIntensity={light && id === 'minimal' ? 0.85 : look.light} environmentRotation={turn}
-        />
-        {look.photo && <Photograph name={look.photo} exposure={look.exposure!} />}
-      </Suspense>
+      <Photograph map={assets.photo} exposure={look.exposure ?? 1} />
       <spotLight
-        ref={key} position={look.key.position} color={look.key.color} intensity={look.key.intensity} angle={0.62} penumbra={0.9} decay={2}
+        ref={keyLight} position={look.key.position} color={look.key.color} intensity={look.key.intensity} angle={0.62} penumbra={0.9} decay={2}
         castShadow={tier !== 'low'} shadow-mapSize={tier === 'high' ? [2048, 2048] : [1024, 1024]} shadow-bias={-0.0004} shadow-normalBias={0.012} shadow-radius={5}
         shadow-camera-near={2} shadow-camera-far={18}
       />
       <spotLight position={[4.6, 2.4, -4.2]} color={look.rim.color} intensity={look.rim.intensity} angle={0.8} penumbra={1} decay={2} />
-      {id === 'church' && <Votives calm={calm} />}
-      {id === 'table' && <PrayerTable calm={calm} />}
-      {id === 'cross' && <GlowingCross calm={calm} />}
-      {id === 'minimal' && <Backdrop light={light} />}
+      {visited.map((v) => (
+        <group key={v} visible={v === id} ref={(g) => { if (g) places.set(v, g); else places.delete(v) }}>
+          {v === 'church' && <Votives calm={calm} />}
+          {v === 'table' && <PrayerTable calm={calm} />}
+          {v === 'cross' && <GlowingCross calm={calm} />}
+          {v === 'minimal' && <Backdrop light={light} />}
+        </group>
+      ))}
     </>
   )
 }

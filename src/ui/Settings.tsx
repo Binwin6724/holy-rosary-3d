@@ -4,6 +4,7 @@ import { SET_IDS } from '../engine/types'
 import { LANGS, PACKS, type LangCode } from '../locales'
 import { ENVIRONMENT_IDS, MATERIAL_IDS, useStore, type MaterialId, type QualityId, type ThemeId } from '../store'
 import { FINISHES } from '../three/materials'
+import { useScene, type Look } from '../three/stage'
 import { Choice, Sheet, Slider, Toggle } from './controls'
 import { useInstall, useVoiceAvailable } from './hooks'
 import { HeartIcon } from './icons'
@@ -20,9 +21,17 @@ export function LanguageSelect({ id, compact }: { id: string; compact?: boolean 
   )
 }
 
+/** True from choosing something new for the 3D scene until it is on screen. */
+function useArriving(what: keyof Look & ('material' | 'environment' | 'quality')) {
+  const chosen = useStore((s) => s.settings[what])
+  return useScene((s) => !!s.shown && s.shown[what] !== chosen)
+}
+
 export function DesignPicker() {
   const { t } = useTranslation()
-  const { material, favorites } = useStore((s) => s.settings)
+  const material = useStore((s) => s.settings.material)
+  const favorites = useStore((s) => s.settings.favorites)
+  const busy = useArriving('material')
   const set = useStore((s) => s.set)
   const toggle = useStore((s) => s.toggleFavorite)
   const order = [...MATERIAL_IDS].sort((a, b) => Number(favorites.includes(b)) - Number(favorites.includes(a)))
@@ -33,8 +42,8 @@ export function DesignPicker() {
         const fav = favorites.includes(m)
         return (
           <div key={m} className="flex min-w-0 items-center">
-            <button type="button" aria-pressed={on} onClick={() => set({ material: m })} className="flex min-h-14 min-w-0 flex-1 items-center gap-3 text-left leading-tight">
-              <span className="size-9 flex-none rounded-full" style={{ background: FINISHES[m].swatch, boxShadow: on ? '0 0 0 2px var(--ground), 0 0 0 3.5px var(--gold)' : 'none' }} />
+            <button type="button" aria-pressed={on} aria-busy={on && busy} onClick={() => set({ material: m })} className="flex min-h-14 min-w-0 flex-1 items-center gap-3 text-left leading-tight">
+              <span className="relative size-9 flex-none rounded-full" style={{ background: FINISHES[m].swatch, boxShadow: on && !busy ? '0 0 0 2px var(--ground), 0 0 0 3.5px var(--gold)' : 'none' }}>{on && busy && <span className="spinner absolute -inset-1" />}</span>
               <span className={on ? 'text-gold' : ''}>{t(`materials.${m}`)}</span>
             </button>
             <button type="button" className="icon-btn !size-10" aria-pressed={fav} aria-label={`${t(fav ? 'settings.unfavorite' : 'settings.favorite')}: ${t(`materials.${m}`)}`} onClick={() => toggle(m)}>
@@ -51,7 +60,8 @@ export function PlacePicker() {
   const { t } = useTranslation()
   const environment = useStore((s) => s.settings.environment)
   const set = useStore((s) => s.set)
-  return <Choice label={t('settings.place')} value={environment} onChange={(environment) => set({ environment })} options={ENVIRONMENT_IDS.map((id) => ({ id, label: t(`places.${id}`) }))} />
+  const busy = useArriving('environment')
+  return <Choice busy={busy} label={t('settings.place')} value={environment} onChange={(environment) => set({ environment })} options={ENVIRONMENT_IDS.map((id) => ({ id, label: t(`places.${id}`) }))} />
 }
 
 const Group = ({ title, children }: { title: string; children: React.ReactNode }) => (
@@ -67,6 +77,7 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
   const set = useStore((st) => st.set)
   const voice = useVoiceAvailable(s.lang)
   const install = useInstall()
+  const redrawing = useArriving('quality')
   const pct = (v: number) => `${Math.round(v * 100)}%`
   return (
     <Sheet open={open} onClose={onClose} title={t('nav.settings')}>
@@ -104,7 +115,7 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
         <Choice<ThemeId> label={t('settings.theme')} value={s.theme} onChange={(theme) => set({ theme })} options={(['dark', 'light', 'system'] as const).map((id) => ({ id, label: t(`settings.${id}`) }))} />
         <Toggle label={t('settings.motion')} checked={s.reducedMotion} onChange={(reducedMotion) => set({ reducedMotion })} />
         <p className="text-soft">{t('settings.quality')}</p>
-        <Choice<QualityId> label={t('settings.quality')} value={s.quality} onChange={(quality) => set({ quality })} options={(['auto', 'high', 'medium', 'low'] as const).map((id) => ({ id, label: t(`settings.${id}`) }))} />
+        <Choice<QualityId> busy={redrawing} label={t('settings.quality')} value={s.quality} onChange={(quality) => set({ quality })} options={(['auto', 'high', 'medium', 'low'] as const).map((id) => ({ id, label: t(`settings.${id}`) }))} />
       </Group>
       <Group title={t('settings.credits')}>
         <p className="text-soft"><span className="text-ink">{t('settings.scripture')}:</span> {LANGS.map((l) => `${PACKS[l].name}: ${PACKS[l].bible}`).join(' · ')}</p>

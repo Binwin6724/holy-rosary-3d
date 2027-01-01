@@ -1,4 +1,17 @@
 import type { Vector3 } from 'three'
+import { create } from 'zustand'
+import type { EnvironmentId, MaterialId, QualityId } from '../store'
+
+export type Tier = 'high' | 'medium' | 'low'
+export interface Look { material: MaterialId; environment: EnvironmentId; quality: QualityId; tier: Tier }
+
+/** What the 3D scene is showing now, which follows the settings once the new look is ready; and how many things hide it. */
+export const useScene = create<{ shown: Look | null; covers: number }>(() => ({ shown: null, covers: 0 }))
+/** Stops drawing the scene while something opaque lies over all of it. Returns the undo. */
+export function cover() {
+  useScene.setState((s) => ({ covers: s.covers + 1 }))
+  return () => useScene.setState((s) => ({ covers: s.covers - 1 }))
+}
 
 /** Fast-changing view state shared between the DOM gestures and the render loop, outside React. */
 export const stage = {

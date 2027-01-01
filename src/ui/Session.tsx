@@ -56,6 +56,24 @@ function Stillness({ seconds, onDone }: { seconds: number; onDone: () => void })
   )
 }
 
+/** A painting that appears once it is ready, never half drawn. */
+function Painting({ src, alt, at }: { src: string; alt: string; at: string }) {
+  const [ready, setReady] = useState(false)
+  const img = useRef<HTMLImageElement>(null)
+  useEffect(() => {
+    let here = true
+    const done = () => { if (here) setReady(true) }
+    img.current!.decode().then(done, done)
+    return () => { here = false }
+  }, [src])
+  return (
+    <div className="relative grid min-h-40 place-items-center">
+      {!ready && <span className="spinner spinner-late absolute size-8" />}
+      <img ref={img} src={src} alt={alt} decoding="async" className="max-h-[32svh] w-full rounded-sm object-cover transition-opacity duration-500 md:max-h-[66svh]" style={{ objectPosition: at, opacity: ready ? 1 : 0 }} />
+    </div>
+  )
+}
+
 function Mystery({ set, decade, onNext }: { set: SetId; decade: number; onNext: () => void }) {
   const { t } = useTranslation()
   const { lang, secondLang, textScale, reflectSeconds, reducedMotion, effects, effectsVolume } = useStore((s) => s.settings)
@@ -72,7 +90,7 @@ function Mystery({ set, decade, onNext }: { set: SetId; decade: number; onNext: 
       <div className="relative flex min-h-full items-center px-5 pt-20 pb-28 md:px-10 lg:pl-[5vw]">
         <div className="grid w-full max-w-4xl items-center gap-x-10 gap-y-6 md:w-[74%] md:grid-cols-[minmax(0,0.82fr)_minmax(0,1fr)]">
           <motion.figure {...fade(0.1)}>
-            <img src={artUrl(a)} alt={`${a.title}, ${a.artist}`} className="max-h-[32svh] w-full rounded-sm object-cover md:max-h-[66svh]" style={{ objectPosition: a.at }} />
+            <Painting key={a.file} src={artUrl(a)} alt={`${a.title}, ${a.artist}`} at={a.at} />
             <figcaption lang="en" className="mt-2 text-base leading-snug text-soft">{a.artist}{a.year && `, ${a.year}`}</figcaption>
           </motion.figure>
           <div style={{ fontSize: `${textScale}em` }}>
@@ -117,6 +135,11 @@ export function Session({ flat }: { flat: boolean }) {
     const i = window.setInterval(() => { if (document.visibilityState === 'visible') tick(5000) }, 5000)
     return () => clearInterval(i)
   }, [paused, tick])
+
+  // Fetch the painting of the coming mystery while the prayers before it are said.
+  const coming = steps.slice(index).find((x) => x.kind === 'mystery')?.decade
+  const prayed = session?.set
+  useEffect(() => { if (prayed && coming != null) new Image().src = artUrl(ART[prayed][coming]) }, [prayed, coming])
 
   const [hint, setHint] = useState(index === 0)
   useEffect(() => { if (index > 1) setHint(false) }, [index])

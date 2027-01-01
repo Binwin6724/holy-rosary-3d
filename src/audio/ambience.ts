@@ -11,6 +11,30 @@ let musicTimer: number | undefined
 let bar = 0
 let nextBar = 0
 
+/**
+ * The echo of a stone church. It is worked out a little at a time after the first touch, so that the touch itself
+ * is never held up; until it is ready, a moment later, sounds are simply dry.
+ */
+async function echo(c: AudioContext, into: ConvolverNode) {
+  const len = Math.floor(c.sampleRate * 4.5)
+  const ir = c.createBuffer(2, len, c.sampleRate)
+  for (let n = 0; n < 2; n++) {
+    const d = ir.getChannelData(n)
+    let low = 0
+    for (let from = 0; from < len; from += 12000) {
+      await new Promise((r) => setTimeout(r, 12))
+      for (let i = from; i < Math.min(len, from + 12000); i++) {
+        const t = i / len
+        // Stone rooms lose their brightness first
+        const a = 0.55 - 0.5 * t
+        low += a * ((Math.random() * 2 - 1) - low)
+        d[i] = low * Math.pow(1 - t, 2.6)
+      }
+    }
+  }
+  into.buffer = ir
+}
+
 function ready(): AudioContext {
   if (ctx) return ctx
   ctx = new AudioContext()
@@ -21,20 +45,7 @@ function ready(): AudioContext {
   musicBus.gain.value = 0
   effectsBus = ctx.createGain()
   hall = ctx.createConvolver()
-  const len = ctx.sampleRate * 4.5
-  const ir = ctx.createBuffer(2, len, ctx.sampleRate)
-  for (let c = 0; c < 2; c++) {
-    const d = ir.getChannelData(c)
-    let low = 0
-    for (let i = 0; i < len; i++) {
-      const t = i / len
-      // Stone rooms lose their brightness first
-      const a = 0.55 - 0.5 * t
-      low += a * ((Math.random() * 2 - 1) - low)
-      d[i] = low * Math.pow(1 - t, 2.6)
-    }
-  }
-  hall.buffer = ir
+  void echo(ctx, hall)
   const wet = ctx.createGain()
   wet.gain.value = 0.85
   hall.connect(wet).connect(out)

@@ -73,7 +73,7 @@ float vnoise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.-2.*f);
  * through it as it does in turned wood, with a different cut for every bead, plus the soft
  * golden glow of the bead being prayed (instance attribute aGlow).
  */
-export function beadMaterial(finish: Finish, large: boolean): MeshPhysicalMaterial {
+function beadMaterial(finish: Finish, large: boolean): MeshPhysicalMaterial {
   const params = { ...finish.bead, ...(large ? finish.large : null) }
   const m = new MeshPhysicalMaterial({ ...params, color: large && finish.large ? finish.b : finish.a, flatShading: !!finish.faceted })
   const uB = { value: new Color(finish.b) }
@@ -161,5 +161,27 @@ export function beadMaterial(finish: Finish, large: boolean): MeshPhysicalMateri
   return m
 }
 
-export const metalMaterial = (color: string, roughness: number) =>
+const metalMaterial = (color: string, roughness: number) =>
   new MeshPhysicalMaterial({ color, roughness, metalness: 1, envMapIntensity: 1.15 })
+
+function makeMaterials(id: MaterialId) {
+  const f = FINISHES[id]
+  return {
+    small: beadMaterial(f, false),
+    large: beadMaterial(f, true),
+    metal: metalMaterial(f.metal, f.metalRoughness),
+    corpus: metalMaterial(f.cross.corpus, 0.3),
+    cross: f.cross.wood
+      ? new MeshPhysicalMaterial({ color: f.cross.body, roughness: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.4 })
+      : new MeshPhysicalMaterial({ color: f.cross.body, roughness: f.metalRoughness, metalness: f.faceted || f.bead.metalness ? 1 : 0, clearcoat: 1, clearcoatRoughness: 0.1 }),
+    link: f.link === 'cord' ? new MeshPhysicalMaterial({ color: '#1f130b', roughness: 0.9, sheen: 0.4 }) : metalMaterial(f.metal, f.metalRoughness),
+  }
+}
+export type FinishMaterials = ReturnType<typeof makeMaterials>
+const made = new Map<MaterialId, FinishMaterials>()
+/** Kept once made: they are small, and making them again means compiling their shaders again. */
+export function finishMaterials(id: MaterialId): FinishMaterials {
+  let m = made.get(id)
+  if (!m) made.set(id, (m = makeMaterials(id)))
+  return m
+}

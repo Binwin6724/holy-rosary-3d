@@ -2,16 +2,14 @@ import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import {
   AdditiveBlending, CanvasTexture, CylinderGeometry, DynamicDrawUsage, ExtrudeGeometry, Group, IcosahedronGeometry, InstancedBufferAttribute, InstancedMesh, LatheGeometry,
-  Matrix4, MeshPhysicalMaterial, PointLight, Quaternion, Shape, SRGBColorSpace, Sprite, TorusGeometry, Vector2, Vector3, type BufferGeometry,
+  Matrix4, PointLight, Quaternion, Shape, SRGBColorSpace, Sprite, TorusGeometry, Vector2, Vector3, type BufferGeometry, type MeshPhysicalMaterial,
 } from 'three'
 import { CENTER, LAST_BEAD, NODE_KINDS } from '../engine/rosary'
 import type { MaterialId } from '../store'
-import { FINISHES, beadMaterial, metalMaterial, type Finish } from './materials'
+import { FINISHES, finishMaterials, type FinishMaterials } from './materials'
 import { corpusGeometry, ladyGeometry } from './sculpt'
 import { RADIUS, REST, Strand } from './strand'
-import { stage } from './stage'
-
-export type Tier = 'high' | 'medium' | 'low'
+import { stage, type Tier } from './stage'
 
 const UP = new Vector3(0, 1, 0)
 const SMALL = NODE_KINDS.map((k, i) => (k === 'small' ? i : -1)).filter((i) => i >= 0)
@@ -37,21 +35,21 @@ function turned(r: number, seg: number): BufferGeometry {
   return new LatheGeometry(pts, Math.round(seg * 1.5))
 }
 
-function useBeads(ids: number[], finish: Finish, large: boolean, tier: Tier) {
+function useBeads(ids: number[], faceted: boolean, mat: MeshPhysicalMaterial, large: boolean, tier: Tier) {
   const mesh = useMemo(() => {
     const r = RADIUS[large ? 'large' : 'small']
     const seg = tier === 'high' ? 30 : tier === 'medium' ? 22 : 14
-    const geo = finish.faceted ? new IcosahedronGeometry(r, large ? 3 : 2) : turned(r, seg)
+    const geo = faceted ? new IcosahedronGeometry(r, large ? 3 : 2) : turned(r, seg)
     geo.setAttribute('aSeed', new InstancedBufferAttribute(new Float32Array(ids.map((i) => (i * 0.61803 + 0.137) % 1)), 1))
     geo.setAttribute('aGlow', new InstancedBufferAttribute(new Float32Array(ids.length), 1).setUsage(DynamicDrawUsage))
-    const m = new InstancedMesh(geo, beadMaterial(finish, large), ids.length)
+    const m = new InstancedMesh(geo, mat, ids.length)
     m.frustumCulled = false
     m.castShadow = true
-    m.receiveShadow = !finish.faceted
+    m.receiveShadow = !faceted
     m.instanceMatrix.setUsage(DynamicDrawUsage)
     return m
-  }, [ids, finish, large, tier])
-  useEffect(() => () => { mesh.geometry.dispose(); (mesh.material as MeshPhysicalMaterial).dispose(); mesh.dispose() }, [mesh])
+  }, [ids, faceted, mat, large, tier])
+  useEffect(() => () => { mesh.geometry.dispose(); mesh.dispose() }, [mesh])
   return mesh
 }
 
@@ -85,20 +83,8 @@ function titulusTexture() {
   return titulus
 }
 
-function useMetals(finish: Finish) {
-  const set = useMemo(() => ({
-    metal: metalMaterial(finish.metal, finish.metalRoughness),
-    corpus: metalMaterial(finish.cross.corpus, 0.3),
-    cross: finish.cross.wood
-      ? new MeshPhysicalMaterial({ color: finish.cross.body, roughness: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.4 })
-      : new MeshPhysicalMaterial({ color: finish.cross.body, roughness: finish.metalRoughness, metalness: finish.faceted || finish.bead.metalness ? 1 : 0, clearcoat: 1, clearcoatRoughness: 0.1 }),
-  }), [finish])
-  useEffect(() => () => Object.values(set).forEach((m) => m.dispose()), [set])
-  return set
-}
-
 const CROSS_Y = 0.27
-function Crucifix({ mats }: { mats: ReturnType<typeof useMetals> }) {
+function Crucifix({ mats }: { mats: FinishMaterials }) {
   const [wood, frame] = useMemo(() => {
     const bevel = { bevelEnabled: true, bevelThickness: 0.016, bevelSize: 0.014, bevelSegments: 3 }
     return [
@@ -127,7 +113,7 @@ function Crucifix({ mats }: { mats: ReturnType<typeof useMetals> }) {
   )
 }
 
-function Medal({ mats }: { mats: ReturnType<typeof useMetals> }) {
+function Medal({ mats }: { mats: FinishMaterials }) {
   const [disc, rim] = useMemo(() => [new CylinderGeometry(0.3, 0.3, 0.04, 56).rotateX(Math.PI / 2), new TorusGeometry(0.3, 0.02, 12, 72)], [])
   useEffect(() => () => { disc.dispose(); rim.dispose() }, [disc, rim])
   return (
@@ -176,6 +162,7 @@ function haloTexture() {
 const m4 = new Matrix4()
 const q = new Quaternion()
 const spin = new Quaternion()
+const along = new Quaternion()
 const dir = new Vector3()
 const a = new Vector3()
 const b = new Vector3()
@@ -185,20 +172,19 @@ const s3 = new Vector3()
 export function Rosary({ material, focus, tier, calm, glow }: { material: MaterialId; focus: number; tier: Tier; calm: boolean; glow: boolean }) {
   const finish = FINISHES[material]
   const strand = useMemo(() => new Strand(focus), []) // eslint-disable-line react-hooks/exhaustive-deps
-  const small = useBeads(SMALL, finish, false, tier)
-  const large = useBeads(LARGE, finish, true, tier)
-  const mats = useMetals(finish)
+  const mats = finishMaterials(material)
+  const small = useBeads(SMALL, !!finish.faceted, mats.small, false, tier)
+  const large = useBeads(LARGE, !!finish.faceted, mats.large, true, tier)
   const cord = finish.link === 'cord'
   const links = useMemo(() => {
     const geo = cord ? new CylinderGeometry(0.021, 0.021, 1, 8) : new TorusGeometry(0.036, 0.0095, tier === 'low' ? 5 : 8, tier === 'low' ? 10 : 18).scale(0.72, 1.18, 1)
-    const mat = cord ? new MeshPhysicalMaterial({ color: '#1f130b', roughness: 0.9, sheen: 0.4 }) : metalMaterial(finish.metal, finish.metalRoughness)
-    const m = new InstancedMesh(geo, mat, cord ? REST.length : LINK_COUNT)
+    const m = new InstancedMesh(geo, mats.link, cord ? REST.length : LINK_COUNT)
     m.frustumCulled = false
     m.castShadow = true
     m.instanceMatrix.setUsage(DynamicDrawUsage)
     return m
-  }, [cord, finish, tier])
-  useEffect(() => () => { links.geometry.dispose(); (links.material as MeshPhysicalMaterial).dispose(); links.dispose() }, [links])
+  }, [cord, mats, tier])
+  useEffect(() => () => { links.geometry.dispose(); links.dispose() }, [links])
 
   const crucifix = useRef<Group>(null)
   const medal = useRef<Group>(null)
@@ -271,15 +257,15 @@ export function Rosary({ material, focus, tier, calm, glow }: { material: Materi
       dir.subVectors(b, a)
       const len = dir.length() || 1e-4
       dir.divideScalar(len)
-      q.setFromUnitVectors(UP, dir)
+      along.setFromUnitVectors(UP, dir)
       if (cord) {
-        links.setMatrixAt(n++, m4.compose(p.lerpVectors(a, b, 0.5), q, s3.set(1, len, 1)))
+        links.setMatrixAt(n++, m4.compose(p.lerpVectors(a, b, 0.5), along, s3.set(1, len, 1)))
         continue
       }
       const c = LINKS[i]
       for (let k = 0; k < c; k++) {
         spin.setFromAxisAngle(UP, (k % 2) * (Math.PI / 2) + 0.5 + i)
-        links.setMatrixAt(n++, m4.compose(p.lerpVectors(a, b, (k + 0.5) / c), q.setFromUnitVectors(UP, dir).multiply(spin), s3.setScalar(1)))
+        links.setMatrixAt(n++, m4.compose(p.lerpVectors(a, b, (k + 0.5) / c), q.multiplyQuaternions(along, spin), s3.setScalar(1)))
       }
     }
     links.instanceMatrix.needsUpdate = true

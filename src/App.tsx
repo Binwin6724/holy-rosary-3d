@@ -15,7 +15,10 @@ import { RosaryMap } from './ui/RosaryMap'
 import { Session } from './ui/Session'
 import { useMedia } from './ui/hooks'
 
-const RosaryCanvas = lazy(() => import('./three/RosaryCanvas'))
+// Fetched at once, without waiting for the first screen.
+const scene = import('./three/RosaryCanvas')
+scene.catch(() => {})
+const RosaryCanvas = lazy(() => scene)
 
 function webgl(): boolean {
   if (new URLSearchParams(location.search).has('flat')) return false
@@ -35,7 +38,12 @@ class Safe extends Component<{ onFail: () => void; children: ReactNode }, { fail
 
 export default function App() {
   const { t } = useTranslation()
-  const { settings: s, session, view } = useStore()
+  const s = useStore((st) => st.settings)
+  const view = useStore((st) => st.view)
+  // Only what is needed from the session: it also keeps time, and that must not redraw everything.
+  const mode = useStore((st) => st.session?.mode)
+  const step = useStore((st) => (st.view === 'session' && st.session ? stepsOf(st.session)[st.session.index] : null))
+  const opened = useStore((st) => !!st.session?.opened)
   const [flat, setFlat] = useState(() => !webgl())
   const tall = useMedia('(max-width: 767px)')
   const narrow = useMedia('(max-width: 1079px)')
@@ -56,7 +64,7 @@ export default function App() {
 
   // Music plays only while praying, and rests with the prayer.
   const paused = useStore((st) => st.paused)
-  const music = s.music && ((view === 'session' && !paused && session?.mode !== 'silent') || view === 'complete')
+  const music = s.music && ((view === 'session' && !paused && mode !== 'silent') || view === 'complete')
   useEffect(() => { setMusic(music, s.musicVolume) }, [music, s.musicVolume])
   useEffect(() => { setEffectsVolume(s.effectsVolume) }, [s.effectsVolume])
   useEffect(() => {
@@ -68,9 +76,8 @@ export default function App() {
   }, [view])
   useEffect(() => { resetView(); window.scrollTo(0, 0) }, [view])
 
-  const step = view === 'session' && session ? stepsOf(session)[session.index] : null
   const focus = step ? step.focus : view === 'complete' ? 62 : 0
-  const mystery = step?.kind === 'mystery' && session?.opened
+  const mystery = step?.kind === 'mystery' && opened
   const framing = useMemo<Framing>(() => {
     if (view === 'home') return tall ? { x: 0, y: 0.19, height: 11 } : { x: narrow ? 0.29 : 0.17, y: narrow ? -0.08 : -0.2, height: narrow ? 11 : 9.6 }
     if (view === 'complete') return tall ? { x: 0, y: 0.32, height: 7.6 } : { x: -0.2, y: 0.02, height: 3.7 }
