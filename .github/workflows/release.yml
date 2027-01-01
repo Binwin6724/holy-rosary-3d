@@ -1,0 +1,19 @@
+name: Check release
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the public APK and check its signature
+        run: |
+          curl -fsSL -o app.apk https://github.com/${{ github.repository }}/releases/latest/download/holy-rosary.apk
+          tools=$(ls -d $ANDROID_HOME/build-tools/* | tail -1)
+          "$tools/apksigner" verify --verbose --print-certs app.apk | tee out.txt
+          grep -qi 'certificate SHA-256 digest: 1ef30e4a' out.txt
+          "$tools/aapt2" dump badging app.apk | grep -E "^package|permission|Sdk"
+          if "$tools/aapt2" dump badging app.apk | grep -q application-debuggable; then exit 1; fi
