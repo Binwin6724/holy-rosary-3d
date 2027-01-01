@@ -15,7 +15,7 @@ export function IntentionField({ value, onChange }: { value: Offering; onChange:
           {intentions.map((i) => <option key={i.id} value={i.id}>{i.text.length > 70 ? `${i.text.slice(0, 70)}…` : i.text}</option>)}
         </select>
       )}
-      <textarea className="field resize-none" rows={2} maxLength={400} value={value.fresh} placeholder={t('intentions.placeholder')} aria-label={t('intentions.placeholder')} onChange={(e) => onChange({ ...value, fresh: e.target.value })} />
+      <textarea className="field resize-none field-sizing-content min-h-20 max-h-60" rows={2} maxLength={400} value={value.fresh} placeholder={t('intentions.placeholder')} aria-label={t('intentions.placeholder')} onChange={(e) => onChange({ ...value, fresh: e.target.value })} />
     </>
   )
 }
