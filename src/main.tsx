@@ -11,9 +11,10 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
 import './locales'
+import { startCloud } from './cloud'
 import { startNative } from './native'
 
-void startNative().then(() => createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>))
+void startNative().then(() => { startCloud(); createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>) })
 
 // Ask the browser not to clear prayers and progress when storage runs low.
 void navigator.storage?.persist?.()

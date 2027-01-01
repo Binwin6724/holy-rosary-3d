@@ -3,7 +3,7 @@ import type { LocalePack } from './types'
 export const ui = {
   app: 'Holy Rosary',
   tagline: 'One bead, one prayer at a time.',
-  nav: { today: 'Today', intentions: 'Intentions', journal: 'Journal', rosary: 'Rosary', settings: 'Settings' },
+  nav: { today: 'Today', intentions: 'Intentions', journal: 'Diary', rosary: 'Rosary', settings: 'Settings' },
   sets: { joyful: 'Joyful Mysteries', luminous: 'Luminous Mysteries', sorrowful: 'Sorrowful Mysteries', glorious: 'Glorious Mysteries' },
   days: { joyful: 'Monday and Saturday', luminous: 'Thursday', sorrowful: 'Tuesday and Friday', glorious: 'Wednesday and Sunday' },
   home: {
@@ -26,15 +26,18 @@ export const ui = {
     jump: 'Move to this bead?', move: 'Move', stay: 'Stay here', hint: 'Press the up arrow or space, swipe up, or touch the next bead.', hintTouch: 'Swipe up, or touch the next bead.', map: 'Rosary overview', larger: 'Larger text', smaller: 'Smaller text',
   },
   intentions: { title: 'Prayer intentions', info: 'Kept privately on this device.', placeholder: 'For whom or what would you like to pray?', add: 'Add intention', edit: 'Edit', save: 'Save', cancel: 'Cancel', remove: 'Delete', empty: 'Write an intention to carry it into your next Rosary.', prayed: 'Rosaries offered: {{n}}' },
-  journal: { title: 'Prayer journal', completed: 'Rosaries completed', streak: 'Days in a row', calendar: 'Prayer calendar', history: 'History', empty: 'Your completed Rosaries will appear here.', clear: 'Clear history', confirmClear: 'Clear the whole history?', off: 'Prayer tracking is off.', minutes: '{{n}} min', prevMonth: 'Previous month', nextMonth: 'Next month', prayedOn: 'Prayed' },
+  journal: { title: 'Prayer diary', completed: 'Rosaries completed', streak: 'Days in a row', calendar: 'Prayer calendar', history: 'History', empty: 'Your completed Rosaries will appear here.', clear: 'Clear history', confirmClear: 'Clear the whole history?', off: 'Prayer tracking is off.', minutes: '{{n}} min', prevMonth: 'Previous month', nextMonth: 'Next month', prayedOn: 'Prayed', add: 'Add a Rosary', editEntry: 'Edit this Rosary', date: 'Date', what: 'What was prayed', full: 'Full Rosary', minutesField: 'Minutes (optional)', note: 'Notes (optional)' },
+  google: {
+    title: 'Save your diary with Google', info: 'Your diary and intentions are saved in your own Google Drive, so you can see them on your other devices.', signIn: 'Sign in with Google', saved: 'Saved in your Google Drive', waiting: 'Some changes are not in Google Drive yet.', sync: 'Save now', busy: 'Saving', failed: 'Google Drive could not be reached. Your diary is still on this device.', signOut: 'Sign out', keep: 'Sign out, keep the diary on this device', removeLocal: 'Sign out and remove it from this device', deleteCloud: 'Delete from Google Drive', confirmCloud: 'Delete the copy in Google Drive? The diary on this device stays.',
+  },
   settings: {
     language: 'Language', second: 'Second language beside the prayer', noSecond: 'None', design: 'Rosary design', favorite: 'Mark as favourite', unfavorite: 'Remove from favourites', place: 'Place of prayer', theme: 'Appearance', dark: 'Dark', light: 'Light', system: 'Device',
     textSize: 'Text size', sound: 'Sound', narration: 'Narration', music: 'Background music', effects: 'Bells and beads', volume: 'Volume', speed: 'Reading speed', noVoice: 'This device has no voice for this language. Guided mode will pause for each prayer instead.',
-    quality: 'Rendering quality', auto: 'Automatic', high: 'High', medium: 'Medium', low: 'Low', motion: 'Reduce motion', tracking: 'Keep a prayer journal', reflect: 'Silence for each mystery', seconds: '{{n}} seconds', install: 'Install the app', close: 'Close', scripture: 'Scripture', credits: 'Sources and credits', privacy: 'Privacy policy', general: 'Prayer',
+    quality: 'Rendering quality', auto: 'Automatic', high: 'High', medium: 'Medium', low: 'Low', motion: 'Reduce motion', tracking: 'Keep a prayer diary', reflect: 'Silence for each mystery', seconds: '{{n}} seconds', install: 'Install the app', close: 'Close', scripture: 'Scripture', credits: 'Sources and credits', privacy: 'Privacy policy', general: 'Prayer',
   },
   materials: { wood: 'Olive wood', rosewood: 'Rosewood', onyx: 'Black onyx', pearl: 'Pearl white', crystal: 'Crystal', silver: 'Silver and gold' },
   places: { church: 'Candlelit church', chapel: 'Peaceful chapel', table: 'Prayer table', cross: 'Illuminated cross', sunrise: 'Sunrise', minimal: 'Plain' },
-  complete: { peace: 'May the peace of Christ be with you.', saved: 'Your Rosary has been saved in your journal.', home: 'Return home', again: 'Pray another Rosary' },
+  complete: { peace: 'May the peace of Christ be with you.', saved: 'Your Rosary has been saved in your diary.', home: 'Return home', again: 'Pray another Rosary' },
 }
 
 const en: LocalePack = {

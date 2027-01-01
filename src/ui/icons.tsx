@@ -22,3 +22,7 @@ export const HeartIcon = make(<path d="M12 19.500S4.500 15 4.500 9.500A4 4 0 0 1
 export const AutoIcon = make(<path d="M5 6.500v11l7-5.500zM12 6.500v11l7-5.500z" />)
 export const RestartIcon = make(<path d="M5 12a7 7 0 1 0 2.300-5.200M5 4.500v3.800h3.800" />)
 export const CheckIcon = make(<path d="m5.500 12.500 4.200 4.200 8.800-9.400" />)
+export const SunIcon = make(<><circle cx="12" cy="12" r="3.800" /><path d="M12 3.500v2M12 18.500v2M3.500 12h2M18.500 12h2M6 6l1.400 1.400M16.600 16.600 18 18M18 6l-1.400 1.400M7.400 16.600 6 18" /></>)
+export const CrossIcon = make(<path d="M12 3.500v17M7 8.500h10" />)
+export const BookIcon = make(<path d="M12 6.500C10 5 7.500 4.500 4 4.500v13.500c3.500 0 6 .5 8 2 2-1.500 4.500-2 8-2V4.500c-3.500 0-6 .5-8 2zM12 6.500V20" />)
+export const PlusIcon = make(<path d="M12 5v14M5 12h14" />)

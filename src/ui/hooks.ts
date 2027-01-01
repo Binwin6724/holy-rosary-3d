@@ -10,6 +10,11 @@ export function useMedia(q: string) {
   )
 }
 
+export type Page = 'today' | 'rosary' | 'diary'
+const page = (): Page => (location.hash === '#rosary' ? 'rosary' : location.hash === '#diary' ? 'diary' : 'today')
+/** The page in the address, so the back button and bookmarks work. */
+export const usePage = () => useSyncExternalStore((cb) => { window.addEventListener('hashchange', cb); return () => window.removeEventListener('hashchange', cb) }, page)
+
 export const useVoiceAvailable = (lang: LangCode) => useSyncExternalStore(onVoices, () => canNarrate(lang))
 
 /** True after a few seconds without pointer, touch or key activity. */

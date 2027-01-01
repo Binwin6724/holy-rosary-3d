@@ -4,7 +4,7 @@
 
 **Android app: [download the APK](https://github.com/Binwin6724/holy-rosary-3d/releases/latest/download/holy-rosary.apk)** (Android 7 or later, [how to install](https://github.com/Binwin6724/holy-rosary-3d/releases/latest))
 
-A Rosary to hold and pray in the browser: 59 beads, crucifix and centrepiece in 3D, with the prayers and mysteries in nine languages. Everything stays on the device; there is no account and no server.
+A Rosary to hold and pray in the browser: 59 beads, crucifix and centrepiece in 3D, with the prayers and mysteries in nine languages. Everything stays on the device. On the website, people can choose to sign in with Google and keep their diary in their own Google Drive; there is no server. Sign-in appears only when the site is built with `VITE_GOOGLE_CLIENT_ID`.
 
 ## Run
 

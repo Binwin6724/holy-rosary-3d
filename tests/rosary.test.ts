@@ -4,6 +4,7 @@ import { fullRosary, singleDecade, stepForNode } from '../src/engine/sequence'
 import { mysteriesForDay, monthGrid, streak } from '../src/engine/calendar'
 import { LANGS, PACKS, dailyPassage, mysteryPassage } from '../src/locales'
 import { SET_IDS } from '../src/engine/types'
+import { mergeDiaries, offered, readDiary, writeDiary, type Diary } from '../src/store/diary'
 
 const steps = fullRosary()
 const prayers = steps.filter((s) => s.kind === 'prayer').map((s) => s.prayer!)
@@ -105,7 +106,7 @@ describe('the session', async () => {
   Object.assign(globalThis, { localStorage: { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => mem.set(k, v), removeItem: (k: string) => mem.delete(k) } })
   const { useStore, resetCooldown } = await import('../src/store')
   const s = () => useStore.getState()
-  beforeEach(() => { useStore.setState({ session: null, history: [], intentions: [], view: 'home', paused: false }); resetCooldown() })
+  beforeEach(() => { useStore.setState({ session: null, history: [], intentions: [], deleted: {}, view: 'home', paused: false }); resetCooldown() })
 
   it('ignores a second move made too quickly', () => {
     s().begin({ set: 'joyful', mode: 'traditional', decade: 0, intentionId: null })
@@ -132,11 +133,54 @@ describe('the session', async () => {
     expect(s().view).toBe('complete')
     expect(s().session).toBeNull()
     expect(s().history[0]).toMatchObject({ set: 'glorious', intention: 'For peace' })
-    expect(s().intentions[0].prayed).toBe(1)
+    expect(offered(s().intentions[0], s().history)).toBe(1)
+    s().clearHistory()
+    expect(s().history).toEqual([])
+    expect(offered(s().intentions[0], s().history)).toBe(1)
   })
   it('saves progress to local storage', () => {
     s().begin({ set: 'luminous', mode: 'traditional', decade: 0, intentionId: null })
     s().goTo(33)
     expect(JSON.parse(mem.get('holy-rosary')!).state.session.index).toBe(33)
+  })
+  it('keeps a Rosary written by hand in its place, and lets it be changed or removed', () => {
+    const iid = s().addIntention('For my family')
+    const entry = { set: 'joyful' as const, mode: 'traditional' as const, decade: 0, minutes: null, intention: 'For my family', intentionId: iid }
+    s().saveEntry({ ...entry, at: 2000 })
+    s().saveEntry({ ...entry, at: 1000, note: 'At home' })
+    expect(s().history.map((h) => h.at)).toEqual([2000, 1000])
+    expect(offered(s().intentions[0], s().history)).toBe(2)
+    const old = s().history[1].id
+    s().saveEntry({ ...entry, at: 3000, note: 'In church' }, old)
+    expect(s().history[0]).toMatchObject({ id: old, at: 3000, note: 'In church' })
+    s().deleteHistory(old)
+    expect(s().history).toHaveLength(1)
+    expect(s().deleted[old]).toBeGreaterThan(0)
+  })
+})
+
+describe('joining the diaries of two devices', () => {
+  const entry = (id: string, at: number, more = {}) => ({ id, at, set: 'joyful' as const, mode: 'traditional' as const, decade: 0, minutes: 20, intention: null, ...more })
+  const diary = (d: Partial<Diary>): Diary => ({ history: [], intentions: [], deleted: {}, ...d })
+  it('keeps what either has, newest first, whichever is asked first', () => {
+    const a = diary({ history: [entry('a', 1)] }), b = diary({ history: [entry('b', 2)] })
+    expect(mergeDiaries(a, b).history.map((h) => h.id)).toEqual(['b', 'a'])
+    expect(writeDiary(mergeDiaries(a, b))).toBe(writeDiary(mergeDiaries(b, a)))
+  })
+  it('takes the later change', () => {
+    const a = diary({ history: [entry('x', 1, { note: 'old', updated: 5 })] }), b = diary({ history: [entry('x', 1, { note: 'new', updated: 9 })] })
+    expect(mergeDiaries(a, b).history[0].note).toBe('new')
+    expect(mergeDiaries(b, a).history[0].note).toBe('new')
+  })
+  it('does not bring back what was removed', () => {
+    const merged = mergeDiaries(diary({ deleted: { x: 10 } }), diary({ history: [entry('x', 1)] }))
+    expect(merged.history).toEqual([])
+    expect(merged.deleted).toEqual({ x: 10 })
+  })
+  it('reads back what it wrote, and refuses what it does not know', () => {
+    const d = diary({ history: [entry('x', 1, { note: 'ജപമാല' })], intentions: [{ id: 'i', text: 'Peace', createdAt: 1, prayed: 2 }], deleted: { y: 3 } })
+    expect(readDiary(writeDiary(d))).toEqual(d)
+    expect(() => readDiary('{"version":2}')).toThrow()
+    expect(() => readDiary('not a diary')).toThrow()
   })
 })

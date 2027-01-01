@@ -6,11 +6,12 @@ import { MODE_IDS, SET_IDS, type ModeId, type SetId } from '../engine/types'
 import { PACKS } from '../locales'
 import { useStore } from '../store'
 import { Choice, Sheet } from './controls'
+import { IntentionField, type Offering } from './IntentionField'
 import { useVoiceAvailable } from './hooks'
 
 export function PrepareSheet({ open, onClose, initialSet }: { open: boolean; onClose: () => void; initialSet?: SetId }) {
   const { t } = useTranslation()
-  const { intentions, begin, set: save, addIntention } = useStore()
+  const { begin, set: save, addIntention } = useStore()
   const lang = useStore((s) => s.settings.lang)
   const voice = useVoiceAvailable(lang)
   const running = useStore((s) => !!s.session)
@@ -18,13 +19,12 @@ export function PrepareSheet({ open, onClose, initialSet }: { open: boolean; onC
   const [set, setSet] = useState<SetId>(today)
   const [mode, setMode] = useState<ModeId>('traditional')
   const [decade, setDecade] = useState(0)
-  const [intention, setIntention] = useState('')
-  const [fresh, setFresh] = useState('')
-  useEffect(() => { if (open) { setSet(initialSet ?? today); setFresh('') } }, [open, initialSet, today])
+  const [offer, setOffer] = useState<Offering>({ id: '', fresh: '' })
+  useEffect(() => { if (open) { setSet(initialSet ?? today); setOffer((o) => ({ ...o, fresh: '' })) } }, [open, initialSet, today])
 
   const start = () => {
     unlock()
-    const id = fresh.trim() ? addIntention(fresh) : intention || null
+    const id = offer.fresh.trim() ? addIntention(offer.fresh) : offer.id || null
     if (mode === 'guided') save({ narration: true })
     begin({ set, mode, decade, intentionId: id })
     onClose()
@@ -65,13 +65,7 @@ export function PrepareSheet({ open, onClose, initialSet }: { open: boolean; onC
       </section>
       <section className="border-t border-line py-6">
         <h3 className={heading}><span className="display">{t('prepare.intention')}</span></h3>
-        {intentions.length > 0 && (
-          <select className="field mb-3" aria-label={t('prepare.intention')} value={fresh ? '' : intention} onChange={(e) => { setIntention(e.target.value); setFresh('') }}>
-            <option value="">{t('prepare.none')}</option>
-            {intentions.map((i) => <option key={i.id} value={i.id}>{i.text.length > 70 ? `${i.text.slice(0, 70)}…` : i.text}</option>)}
-          </select>
-        )}
-        <textarea className="field resize-none" rows={2} maxLength={400} value={fresh} placeholder={t('intentions.placeholder')} aria-label={t('intentions.placeholder')} onChange={(e) => setFresh(e.target.value)} />
+        <IntentionField value={offer} onChange={setOffer} />
       </section>
     </Sheet>
   )

@@ -33,6 +33,7 @@ function back() {
   const dialogs = [...document.querySelectorAll('[role="dialog"]')]
   const top = dialogs[dialogs.length - 1]
   if (top && !(s.paused && dialogs.length === 1)) top.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+  else if (s.view === 'home' && location.hash.length > 1) location.hash = ''
   else if (s.view === 'home') void App.minimizeApp()
   else if (s.view === 'complete' || s.paused) s.exit()
   else if (s.pendingJump !== null) s.clearJump()

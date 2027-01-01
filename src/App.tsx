@@ -13,7 +13,7 @@ import { Gestures } from './ui/Gestures'
 import { Home } from './ui/Home'
 import { RosaryMap } from './ui/RosaryMap'
 import { Session } from './ui/Session'
-import { useMedia } from './ui/hooks'
+import { useMedia, usePage } from './ui/hooks'
 
 // Fetched at once, without waiting for the first screen.
 const scene = import('./three/RosaryCanvas')
@@ -40,6 +40,8 @@ export default function App() {
   const { t } = useTranslation()
   const s = useStore((st) => st.settings)
   const view = useStore((st) => st.view)
+  const page = usePage()
+  const choosing = view === 'home' && page === 'rosary'
   // Only what is needed from the session: it also keeps time, and that must not redraw everything.
   const mode = useStore((st) => st.session?.mode)
   const step = useStore((st) => (st.view === 'session' && st.session ? stepsOf(st.session)[st.session.index] : null))
@@ -74,18 +76,19 @@ export default function App() {
     window.addEventListener('keydown', once, { once: true })
     return () => { window.removeEventListener('pointerdown', once); window.removeEventListener('keydown', once) }
   }, [view])
-  useEffect(() => { resetView(); window.scrollTo(0, 0) }, [view])
+  useEffect(() => { resetView(); window.scrollTo(0, 0) }, [view, page])
 
-  const focus = step ? step.focus : view === 'complete' ? 62 : 0
+  const focus = step ? step.focus : view === 'complete' ? 62 : choosing ? 6 : 0
   const mystery = step?.kind === 'mystery' && opened
   const framing = useMemo<Framing>(() => {
+    if (choosing) return tall ? { x: 0, y: 0.24, height: 16 } : { x: narrow ? 0.29 : 0.2, y: 0.05, height: 11 }
     if (view === 'home') return tall ? { x: 0, y: 0.19, height: 11 } : { x: narrow ? 0.29 : 0.17, y: narrow ? -0.08 : -0.2, height: narrow ? 11 : 9.6 }
     if (view === 'complete') return tall ? { x: 0, y: 0.32, height: 7.6 } : { x: -0.2, y: 0.02, height: 3.7 }
     if (mystery) return tall ? { x: 0.2, y: 0.25, height: 9 } : { x: 0.34, y: 0.06, height: 5.4 }
     const atCross = focus < 0.5 || focus > 61.5
     const up = !s.showText ? 0.04 : s.expanded ? 0.33 : 0.19
     return { x: 0, y: atCross ? up + 0.02 : up, height: (tall ? 6.8 : 5.3) * (s.expanded && s.showText ? 1.25 : 1) * (atCross ? 1.02 : 1) }
-  }, [view, tall, narrow, mystery, focus, s.showText, s.expanded])
+  }, [view, choosing, tall, narrow, mystery, focus, s.showText, s.expanded])
 
   return (
     <MotionConfig reducedMotion={s.reducedMotion ? 'always' : 'user'}>
@@ -102,7 +105,7 @@ export default function App() {
           </Safe>
         )}
       </div>
-      {!flat && view !== 'home' && <Gestures praying={view === 'session'} />}
+      {!flat && (view !== 'home' || choosing) && <Gestures praying={view === 'session'} />}
       <main>
         {view === 'home' && <Home />}
         {view === 'session' && <Session flat={flat} />}

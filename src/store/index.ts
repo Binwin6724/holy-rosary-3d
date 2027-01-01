@@ -3,6 +3,7 @@ import { createJSONStorage, persist } from 'zustand/middleware'
 import type { ModeId, SetId } from '../engine/types'
 import { sequenceFor, type Step } from '../engine/sequence'
 import { detectLang, type LangCode } from '../locales/codes'
+import { newestFirst, offered } from './diary'
 
 export type MaterialId = 'wood' | 'rosewood' | 'onyx' | 'pearl' | 'crystal' | 'silver'
 export type EnvironmentId = 'church' | 'chapel' | 'table' | 'cross' | 'sunrise' | 'minimal'
@@ -46,8 +47,11 @@ export interface Session {
   /** The intention has been shown and the first prayer begun. */
   opened: boolean
 }
-export interface Intention { id: string; text: string; createdAt: number; prayed: number }
-export interface Completed { id: string; at: number; set: SetId; mode: ModeId; decade: number; minutes: number; intention: string | null }
+/** `prayed` counts only what the diary does not show; see `offered`. */
+export interface Intention { id: string; text: string; createdAt: number; prayed: number; updated?: number }
+export interface Completed { id: string; at: number; set: SetId; mode: ModeId; decade: number; minutes: number | null; intention: string | null; intentionId?: string | null; note?: string; updated?: number }
+/** What can be written by hand about a Rosary. */
+export type Entry = Pick<Completed, 'at' | 'set' | 'mode' | 'decade' | 'minutes' | 'intention' | 'intentionId' | 'note'>
 
 export type View = 'home' | 'session' | 'complete'
 
@@ -56,6 +60,7 @@ interface State {
   session: Session | null
   intentions: Intention[]
   history: Completed[]
+  deleted: Record<string, number>
   view: View
   paused: boolean
   /** Step waiting for confirmation after a distant bead was touched. */
@@ -79,6 +84,7 @@ interface State {
   addIntention: (text: string) => string
   editIntention: (id: string, text: string) => void
   deleteIntention: (id: string) => void
+  saveEntry: (entry: Entry, id?: string) => void
   deleteHistory: (id: string) => void
   clearHistory: () => void
 }
@@ -111,6 +117,7 @@ export const useStore = create<State>()(
       session: null,
       intentions: [],
       history: [],
+      deleted: {},
       view: 'home',
       paused: false,
       pendingJump: null,
@@ -142,12 +149,12 @@ export const useStore = create<State>()(
         const intention = intentions.find((i) => i.id === session.intentionId)
         const entry: Completed = {
           id: id(), at: Date.now(), set: session.set, mode: session.mode, decade: session.decade,
-          minutes: Math.max(1, Math.round(session.elapsed / 60000)), intention: intention?.text ?? null,
+          minutes: Math.max(1, Math.round(session.elapsed / 60000)), intention: intention?.text ?? null, intentionId: intention?.id ?? null, updated: Date.now(),
         }
         set({
           view: 'complete', session: null, pendingJump: null,
           history: settings.tracking ? [entry, ...history] : history,
-          intentions: intentions.map((i) => (i.id === session.intentionId ? { ...i, prayed: i.prayed + 1 } : i)),
+          intentions: intentions.map((i) => (i.id === session.intentionId && !settings.tracking ? { ...i, prayed: i.prayed + 1, updated: Date.now() } : i)),
         })
         return true
       },
@@ -183,19 +190,30 @@ export const useStore = create<State>()(
         set((s) => ({ intentions: [item, ...s.intentions] }))
         return item.id
       },
-      editIntention: (iid, text) => set((s) => ({ intentions: s.intentions.map((i) => (i.id === iid ? { ...i, text: text.trim() } : i)) })),
+      editIntention: (iid, text) => set((s) => ({ intentions: s.intentions.map((i) => (i.id === iid ? { ...i, text: text.trim(), updated: Date.now() } : i)) })),
       deleteIntention: (iid) => set((s) => ({
-        intentions: s.intentions.filter((i) => i.id !== iid),
+        intentions: s.intentions.filter((i) => i.id !== iid), deleted: { ...s.deleted, [iid]: Date.now() },
         session: s.session?.intentionId === iid ? { ...s.session, intentionId: null, opened: true } : s.session,
       })),
-      deleteHistory: (hid) => set((s) => ({ history: s.history.filter((h) => h.id !== hid) })),
-      clearHistory: () => set({ history: [] }),
+      saveEntry: (entry, eid) => set((s) => {
+        const now = Date.now()
+        return { history: newestFirst(eid ? s.history.map((h) => (h.id === eid ? { ...h, ...entry, updated: now } : h)) : [{ id: id(), ...entry, updated: now }, ...s.history]) }
+      }),
+      deleteHistory: (hid) => set((s) => ({ history: s.history.filter((h) => h.id !== hid), deleted: { ...s.deleted, [hid]: Date.now() } })),
+      // The days are forgotten, but not how many Rosaries were offered for each intention.
+      clearHistory: () => set((s) => {
+        const now = Date.now()
+        return {
+          history: [], deleted: { ...s.deleted, ...Object.fromEntries(s.history.map((h) => [h.id, now])) },
+          intentions: s.intentions.map((i) => { const n = offered(i, s.history); return n === i.prayed ? i : { ...i, prayed: n, updated: now } }),
+        }
+      }),
     }),
     {
       name: 'holy-rosary',
       version: 1,
       storage: createJSONStorage(() => localStorage),
-      partialize: (s) => ({ settings: s.settings, session: s.session, intentions: s.intentions, history: s.history }),
+      partialize: (s) => ({ settings: s.settings, session: s.session, intentions: s.intentions, history: s.history, deleted: s.deleted }),
       merge: (saved, current) => {
         const p = (saved ?? {}) as Partial<State>
         return { ...current, ...p, settings: { ...current.settings, ...p.settings } }
