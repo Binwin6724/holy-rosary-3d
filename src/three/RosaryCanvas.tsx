@@ -154,6 +154,16 @@ export default memo(function RosaryCanvas({ quality, ...props }: SceneProps) {
   useEffect(() => { document.documentElement.dataset.tier = tier }, [tier])
   const covered = useScene((s) => s.covers > 0)
   const started = useScene((s) => !!s.shown)
+  // Until the first picture is ready nothing is drawn, which leaves the whole device to preparing it.
+  const still = covered || !started
+  // Meanwhile the place itself is shown as a plain photograph.
+  const [opening, setOpening] = useState(true)
+  useEffect(() => {
+    if (!started) return
+    const t = setTimeout(() => setOpening(false), 900)
+    return () => clearTimeout(t)
+  }, [started])
+  const { photo, exposure = 1 } = LOOKS[environment]
   const slow = () => {
     // Shed resolution first, then effects.
     if (dpr > 1) setCap(Math.max(1, dpr - 0.5))
@@ -162,10 +172,11 @@ export default memo(function RosaryCanvas({ quality, ...props }: SceneProps) {
 
   return (
     <>
+      {opening && photo && <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}env/${photo}.webp)`, filter: `brightness(${(0.85 * exposure ** 0.55).toFixed(2)})` }} />}
       {!started && <span className="spinner spinner-late absolute size-8" style={{ left: `calc(${50 + framing.x * 100}% - 1rem)`, top: `calc(${50 - framing.y * 100}% - 1rem)` }} />}
-      <Canvas shadows="soft" dpr={dpr} gl={gl} frameloop={covered ? 'never' : 'always'} camera={{ fov: FOV, near: 0.5, far: 80, position: [0, 0, 11] }} aria-hidden
+      <Canvas shadows="soft" dpr={dpr} gl={gl} frameloop={still ? 'never' : 'always'} camera={{ fov: FOV, near: 0.5, far: 80, position: [0, 0, 11] }} aria-hidden
         style={{ opacity: started ? 1 : 0, transition: calm ? undefined : 'opacity 0.7s' }}>
-        <World {...props} want={want} covered={covered} onSlow={slow} />
+        <World {...props} want={want} covered={still} onSlow={slow} />
       </Canvas>
     </>
   )
