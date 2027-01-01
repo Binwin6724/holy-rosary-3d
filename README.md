@@ -2,6 +2,8 @@
 
 **Pray online: https://binwin6724.github.io/holy-rosary-3d/**
 
+**Android app: [download the APK](https://github.com/Binwin6724/holy-rosary-3d/releases/latest/download/holy-rosary.apk)** (Android 7 or later, [how to install](https://github.com/Binwin6724/holy-rosary-3d/releases/latest))
+
 A Rosary to hold and pray in the browser: 59 beads, crucifix and centrepiece in 3D, with the prayers and mysteries in nine languages. Everything stays on the device; there is no account and no server.
 
 ## Run
@@ -21,13 +23,15 @@ The same app runs inside native shells made with Capacitor (`android/`, `ios/`).
 
 Every push also builds both apps on GitHub, opens them on an emulator and simulator, and prays the first beads (`.github/workflows/mobile.yml`, `tests/mobile/`). Under **Actions > Phone apps**, the latest run has:
 
-- `holy-rosary-android`: an APK to install directly on an Android phone.
+- `holy-rosary-android`: a test APK, signed with a temporary key.
+- `holy-rosary-apk-unsigned`: the release APK for direct download, still to be signed.
 - `holy-rosary-play-store-unsigned`: the bundle for Google Play, still to be signed with your own key.
 - `holy-rosary-ios-simulator`: the iPhone app for the Mac simulator. An iPhone needs a build signed with an Apple Developer account.
 
 To build locally, use `npm run app:android` (Android Studio) or `npm run app:ios` (Xcode on a Mac). Run `npm run app:sync` after changing web code.
 
 **Google Play:** download the unsigned bundle and sign it with `python scripts/sign-bundle.py unsigned.aab holy-rosary.aab KEY_FOLDER`. The upload key stays outside the repository. Listing text and form answers are in `store/PLAY_LISTING.md`.
+**Direct download:** sign the release APK with `python scripts/sign-apk.py unsigned.apk holy-rosary.apk KEY_FOLDER` and attach it to a GitHub release as `holy-rosary.apk`. Always use the same key, or phones will refuse the update.
 **App Store:** open the project in Xcode, choose your team under Signing & Capabilities, then Product > Archive.
 Raise `versionCode`/`versionName` in `android/app/build.gradle` and the version in Xcode for each release. The app id `com.minlabz.holyrosary` cannot change after the first store release.
 
