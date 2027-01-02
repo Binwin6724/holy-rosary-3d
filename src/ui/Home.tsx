@@ -32,7 +32,7 @@ function Today() {
       <section className="relative flex flex-1 flex-col">
         {/* Shade behind the words only, so the rosary stays clear */}
         <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block" style={{ background: `linear-gradient(90deg, var(--ground) ${veil ? '30%' : '12%'}, transparent 62%)`, opacity: 0.9 }} />
-        <div aria-hidden className="pointer-events-none absolute inset-0 md:hidden" style={{ background: 'linear-gradient(0deg, var(--ground) 40%, transparent 72%)', opacity: 0.94 }} />
+        {VARIANT !== 'noshade' && <div aria-hidden className="pointer-events-none absolute inset-0 md:hidden" style={{ background: 'linear-gradient(0deg, var(--ground) 40%, transparent 72%)', opacity: 0.94 }} />}
         <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-[calc(6rem+var(--safe-bottom))] md:justify-center md:px-10 md:pb-16">
           <div className="max-w-lg md:max-w-[26rem] lg:max-w-lg">
             <p className="text-lg text-soft first-letter:uppercase">{formatDay(lang, new Date())}</p>
@@ -97,7 +97,7 @@ export function Home() {
         <div className="ml-auto"><LanguageSelect id="home-lang" compact /></div>
         <button type="button" className="icon-btn" onClick={() => setSettingsOpen(true)} aria-label={t('nav.settings')}><GearIcon /></button>
       </header>
-      {page === 'today' && <Today />}
+      {page === 'today' && (VARIANT === 'bare' ? <p className="p-10">Start the Rosary</p> : <Today />)}
       {page === 'rosary' && <RosaryDesign />}
       {page === 'diary' && <Diary />}
       {!VARIANT.includes('nobar') && <nav className="pointer-events-auto fixed inset-x-0 bottom-0 z-20 flex border-t border-line pb-[var(--safe-bottom)] md:hidden" style={{ background: 'var(--solid)' }} aria-label={t('app')}>

@@ -172,7 +172,7 @@ export default memo(function RosaryCanvas({ quality, ...props }: SceneProps) {
 
   return (
     <>
-      {opening && photo && <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}env/${photo}.webp)`, filter: `brightness(${(0.85 * exposure ** 0.55).toFixed(2)})` }} />}
+      {opening && photo && <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}env/${photo}.webp)`, filter: import.meta.env.VITE_VARIANT === 'nofilter' ? undefined : `brightness(${(0.85 * exposure ** 0.55).toFixed(2)})` }} />}
       {!started && <span className="spinner spinner-late absolute size-8" style={{ left: `calc(${50 + framing.x * 100}% - 1rem)`, top: `calc(${50 - framing.y * 100}% - 1rem)` }} />}
       <Canvas shadows="soft" dpr={dpr} gl={gl} frameloop={still ? 'never' : 'always'} camera={{ fov: FOV, near: 0.5, far: 80, position: [0, 0, 11] }} aria-hidden
         style={{ opacity: started ? 1 : 0, transition: calm ? undefined : 'opacity 0.7s' }}>
