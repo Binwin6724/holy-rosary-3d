@@ -30,9 +30,9 @@ function Today() {
   return (
     <>
       <section className="relative flex flex-1 flex-col">
-        {/* Shade behind the words only, so the rosary stays clear */}
+        {/* Shade behind the words only, so the rosary stays clear. On phones its strength is in the colour: with `opacity`, the Android emulator's graphics crash. */}
         <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block" style={{ background: `linear-gradient(90deg, var(--ground) ${veil ? '30%' : '12%'}, transparent 62%)`, opacity: 0.9 }} />
-        <div aria-hidden className="pointer-events-none absolute inset-0 md:hidden" style={{ background: 'linear-gradient(0deg, var(--ground) 40%, transparent 72%)', opacity: 0.94 }} />
+        <div aria-hidden className="pointer-events-none absolute inset-0 md:hidden" style={{ background: 'linear-gradient(0deg, color-mix(in srgb, var(--ground) 94%, transparent) 40%, transparent 72%)' }} />
         <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-[calc(6rem+var(--safe-bottom))] md:justify-center md:px-10 md:pb-16">
           <div className="max-w-lg md:max-w-[26rem] lg:max-w-lg">
             <p className="text-lg text-soft first-letter:uppercase">{formatDay(lang, new Date())}</p>
