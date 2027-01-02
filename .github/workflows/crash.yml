@@ -10,9 +10,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [new, late, no3d, swangle, nobar-long]
+        variant: [new, noprobe, old]
         api: [35, 36]
-        try: [1, 2]
+        try: [1, 2, 3, 4]
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
@@ -49,10 +49,10 @@ jobs:
         run: |
           echo "MEMORY"; tail -45 /tmp/memory.txt
           ls -la /tmp/cores /tmp/android-*/emu-crash* 2>/dev/null || true
-          for c in $(ls /tmp/cores/core.qemu* 2>/dev/null | head -1); do
+          for c in $(ls /tmp/cores/core.* 2>/dev/null | head -1); do
             sudo apt-get install -y -qq gdb > /dev/null 2>&1
             bin=$(ls $ANDROID_HOME/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless)
-            echo "STACK"; sudo timeout 120 gdb -batch -ex "info signal" -ex bt -ex "info threads" "$bin" "$c" 2>/dev/null | grep -vE "^\[New LWP|^warning" | cut -c1-220 | head -90
+            echo "STACK"; sudo timeout 120 gdb -batch -ex bt -ex "info registers rip rdi rsi rdx rcx" -ex "x/3i \$rip" -ex "info threads" "$bin" "$c" 2>/dev/null | grep -vE "^\[New LWP|^warning" | cut -c1-220 | head -90
           done
           echo "KERNEL"; sudo dmesg | grep -iE "oom|killed|segfault|qemu|trap" | tail -20
       - if: always()

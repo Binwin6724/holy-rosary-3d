@@ -25,6 +25,7 @@ const VARIANT: string = import.meta.env.VITE_VARIANT ?? ''
 
 function webgl(): boolean {
   if (VARIANT === 'no3d') return false
+  if (VARIANT === 'noprobe') return true
   if (new URLSearchParams(location.search).has('flat')) return false
   try {
     const gl = document.createElement('canvas').getContext('webgl2')
