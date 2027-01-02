@@ -11,6 +11,7 @@ import { resetView } from './three/stage'
 import { Complete } from './ui/Complete'
 import { Gestures } from './ui/Gestures'
 import { Home } from './ui/Home'
+import { OldHome } from './ui/OldHome'
 import { RosaryMap } from './ui/RosaryMap'
 import { Session } from './ui/Session'
 import { useMedia, usePage } from './ui/hooks'
@@ -114,7 +115,7 @@ export default function App() {
       </div>
       {!flat && (view !== 'home' || choosing) && <Gestures praying={view === 'session'} />}
       <main>
-        {view === 'home' && <Home />}
+        {view === 'home' && (VARIANT === 'oldhome' ? <OldHome /> : <Home />)}
         {view === 'session' && <Session flat={flat} />}
         {view === 'complete' && <Complete />}
       </main>

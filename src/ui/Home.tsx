@@ -103,6 +103,7 @@ export function Home() {
       {!VARIANT.includes('nobar') && <nav className="pointer-events-auto fixed inset-x-0 bottom-0 z-20 flex border-t border-line pb-[var(--safe-bottom)] md:hidden" style={{ background: 'var(--solid)' }} aria-label={t('app')}>
         {PAGES.map((p) => <a key={p.id} href={p.href} aria-current={p.id === page ? 'page' : undefined} className={`flex min-h-16 flex-1 flex-col items-center justify-center gap-0.5 leading-tight ${p.id === page ? 'text-gold' : 'text-soft'}`}><p.Icon />{t(p.name)}</a>)}
       </nav>}
+      {VARIANT === 'below' && <div className="relative bg-ground"><div className="mx-auto max-w-6xl space-y-24 px-5 py-20"><Diary /><DesignPicker /><PlacePicker /></div></div>}
       {VARIANT.includes('long') && <div className="relative h-[200svh] bg-ground" />}
       <div className="pointer-events-auto"><SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} /></div>
     </div>

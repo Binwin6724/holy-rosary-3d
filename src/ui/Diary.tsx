@@ -134,7 +134,7 @@ const Journal = memo(function Journal() {
 
 export function Diary() {
   // The page lies over the rosary completely, so it need not be drawn.
-  useEffect(() => cover(), [])
+  useEffect(() => (import.meta.env.VITE_VARIANT === 'below' ? undefined : cover()), [])
   return (
     <div className="mx-auto max-w-6xl space-y-16 px-5 pt-8 pb-28 md:space-y-20 md:px-10 md:pt-14 md:pb-20">
       <div className="space-y-10"><GoogleCard /><section><Journal /></section></div>
