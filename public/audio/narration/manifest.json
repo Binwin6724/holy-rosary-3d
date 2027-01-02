@@ -1,1 +1,32 @@
-{}
+{
+  "ml": {
+    "sign": "ml/sign.mp3",
+    "creed": "ml/creed.mp3",
+    "ourFather": "ml/ourFather.mp3",
+    "hailMary": "ml/hailMary.mp3",
+    "gloryBe": "ml/gloryBe.mp3",
+    "fatima": "ml/fatima.mp3",
+    "salve": "ml/salve.mp3",
+    "concluding": "ml/concluding.mp3",
+    "joyful-1": "ml/joyful-1.mp3",
+    "joyful-2": "ml/joyful-2.mp3",
+    "joyful-3": "ml/joyful-3.mp3",
+    "joyful-4": "ml/joyful-4.mp3",
+    "joyful-5": "ml/joyful-5.mp3",
+    "luminous-1": "ml/luminous-1.mp3",
+    "luminous-2": "ml/luminous-2.mp3",
+    "luminous-3": "ml/luminous-3.mp3",
+    "luminous-4": "ml/luminous-4.mp3",
+    "luminous-5": "ml/luminous-5.mp3",
+    "sorrowful-1": "ml/sorrowful-1.mp3",
+    "sorrowful-2": "ml/sorrowful-2.mp3",
+    "sorrowful-3": "ml/sorrowful-3.mp3",
+    "sorrowful-4": "ml/sorrowful-4.mp3",
+    "sorrowful-5": "ml/sorrowful-5.mp3",
+    "glorious-1": "ml/glorious-1.mp3",
+    "glorious-2": "ml/glorious-2.mp3",
+    "glorious-3": "ml/glorious-3.mp3",
+    "glorious-4": "ml/glorious-4.mp3",
+    "glorious-5": "ml/glorious-5.mp3"
+  }
+}

@@ -64,7 +64,7 @@ PRIVATE AND OFFLINE
 • No account, no ads, no tracking
 • Your intentions and journal stay on your phone
 
-Guided prayer uses the voices installed on your phone. If your phone has no voice for a language, the beads still move at the pace of the prayer.
+In Malayalam, every prayer and mystery is read aloud by a voice that comes with the app. Other languages use the voices installed on your phone. If your phone has no voice for a language, the beads still move at the pace of the prayer.
 
 May the peace of Christ be with you.
 ```
