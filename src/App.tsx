@@ -20,7 +20,11 @@ const scene = import('./three/RosaryCanvas')
 scene.catch(() => {})
 const RosaryCanvas = lazy(() => scene)
 
+/** Only for finding the cause of a crash on the Android emulator. */
+const VARIANT: string = import.meta.env.VITE_VARIANT ?? ''
+
 function webgl(): boolean {
+  if (VARIANT === 'no3d') return false
   if (new URLSearchParams(location.search).has('flat')) return false
   try {
     const gl = document.createElement('canvas').getContext('webgl2')
@@ -41,6 +45,8 @@ export default function App() {
   const s = useStore((st) => st.settings)
   const view = useStore((st) => st.view)
   const page = usePage()
+  const [ready, setReady] = useState(VARIANT !== 'late')
+  useEffect(() => { const t = setTimeout(() => setReady(true), 4000); return () => clearTimeout(t) }, [])
   const choosing = view === 'home' && page === 'rosary'
   // Only what is needed from the session: it also keeps time, and that must not redraw everything.
   const mode = useStore((st) => st.session?.mode)
@@ -100,7 +106,7 @@ export default function App() {
         ) : (
           <Safe onFail={() => setFlat(true)}>
             <Suspense fallback={null}>
-              <RosaryCanvas material={s.material} environment={s.environment} focus={focus} framing={framing} quality={s.quality} calm={s.reducedMotion} light={light} glow={view !== 'home'} drift={view !== 'session'} />
+              {ready && <RosaryCanvas material={s.material} environment={s.environment} focus={focus} framing={framing} quality={s.quality} calm={s.reducedMotion} light={light} glow={view !== 'home'} drift={view !== 'session'} />}
             </Suspense>
           </Safe>
         )}

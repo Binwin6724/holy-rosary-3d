@@ -1,7 +1,7 @@
 // Opens the Android app on a connected device or emulator, prays the first beads and checks speech,
 // the back button and saved progress. Run: node tests/mobile/android.mjs (needs adb, holy-rosary.apk and release.apk)
-import { execFileSync } from 'node:child_process'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { execFileSync, spawn } from 'node:child_process'
+import { mkdirSync, openSync, writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 
 const APP = 'com.minlabz.holyrosary'
@@ -63,6 +63,7 @@ async function touch(name) {
   sh('input', 'tap', String(Math.round(p[0])), String(Math.round(p[1] + top)))
 }
 
+spawn('adb', ['logcat', '-v', 'time'], { stdio: ['ignore', openSync('shots/logcat.txt', 'w'), 'ignore'] })
 sh('settings', 'put', 'global', 'hide_error_dialogs', '1')
 adb('install', '-r', 'holy-rosary.apk')
 sh('pm', 'clear', APP)
@@ -72,7 +73,7 @@ await until('home', () => has('Start the Rosary'))
 const rosary = () => js(`+(document.querySelector('canvas')?.parentElement.parentElement.style.opacity ?? 0) === 1`)
 const began = Date.now()
 await sleep(1500); shot('0-opening')
-await until('the rosary on the first screen', rosary, 60000)
+if (process.env.VARIANT !== 'no3d') await until('the rosary on the first screen', rosary, 60000)
 console.log('rosary shown', Date.now() - began, 'ms after the first words')
 await sleep(2500)
 shot('1-home')
