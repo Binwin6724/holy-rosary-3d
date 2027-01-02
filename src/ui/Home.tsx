@@ -74,6 +74,9 @@ function RosaryDesign() {
   )
 }
 
+/** Only for finding the cause of a crash on the Android emulator. */
+const VARIANT: string = import.meta.env.VITE_VARIANT ?? ''
+
 const PAGES: { id: Page; name: string; href: string; Icon: typeof SunIcon }[] = [
   { id: 'today', name: 'nav.today', href: '#', Icon: SunIcon },
   { id: 'rosary', name: 'nav.rosary', href: '#rosary', Icon: CrossIcon },
@@ -97,9 +100,10 @@ export function Home() {
       {page === 'today' && <Today />}
       {page === 'rosary' && <RosaryDesign />}
       {page === 'diary' && <Diary />}
-      <nav className="pointer-events-auto fixed inset-x-0 bottom-0 z-20 flex border-t border-line pb-[var(--safe-bottom)] md:hidden" style={{ background: 'var(--solid)' }} aria-label={t('app')}>
+      {!VARIANT.includes('nobar') && <nav className="pointer-events-auto fixed inset-x-0 bottom-0 z-20 flex border-t border-line pb-[var(--safe-bottom)] md:hidden" style={{ background: 'var(--solid)' }} aria-label={t('app')}>
         {PAGES.map((p) => <a key={p.id} href={p.href} aria-current={p.id === page ? 'page' : undefined} className={`flex min-h-16 flex-1 flex-col items-center justify-center gap-0.5 leading-tight ${p.id === page ? 'text-gold' : 'text-soft'}`}><p.Icon />{t(p.name)}</a>)}
-      </nav>
+      </nav>}
+      {VARIANT.includes('long') && <div className="relative h-[200svh] bg-ground" />}
       <div className="pointer-events-auto"><SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} /></div>
     </div>
   )

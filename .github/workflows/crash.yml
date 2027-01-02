@@ -1,0 +1,51 @@
+name: Find the Android crash
+on:
+  push:
+    branches: [android-crash-test]
+permissions:
+  contents: read
+jobs:
+  opening:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [old, new, nobar, long, nobar-long]
+        api: [35, 36]
+        try: [1, 2]
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - if: matrix.variant == 'old'
+        run: rm -rf src && git checkout 7f0992b -- src tests/rosary.test.ts
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v6
+      - run: npm ci
+      - run: npm run app:sync
+        env: { VITE_VARIANT: '${{ matrix.variant }}' }
+      - run: chmod +x gradlew && ./gradlew assembleDebug --console=plain
+        working-directory: android
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk holy-rosary.apk
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          (while true; do echo "$(date +%T) $(free -m | awk '/Mem/{print "free",$7,"MB"}') emulator $(ps -C qemu-system-x86_64-headless,qemu-system-x86_64 -o rss= | awk '{s+=$1}END{print int(s/1024),"MB"}')"; sleep 3; done) > /tmp/memory.txt 2>&1 &
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: node tests/mobile/opening.mjs
+      - if: always()
+        run: |
+          echo "MEMORY"; tail -45 /tmp/memory.txt
+          echo "KERNEL"; sudo dmesg | grep -iE "oom|killed|segfault|qemu|trap" | tail -20
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: { name: 'opening-${{ matrix.variant }}-${{ matrix.api }}-${{ matrix.try }}', path: shots, if-no-files-found: ignore }
