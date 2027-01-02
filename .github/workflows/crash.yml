@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [noshade, nofilter, bare]
+        variant: [solid, lower, both]
         api: [35, 36]
         try: [1, 2, 3, 4]
     timeout-minutes: 25
